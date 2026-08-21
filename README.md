@@ -104,3 +104,21 @@ It parses the markdown in `/process` and `/prompts` and reports the counts, so a
 **To a static site generator:** the markdown works as-is with Docusaurus, MkDocs, Astro, or Eleventy. The numbered filenames give you ordering for free.
 
 **One caution:** don't publish prompts through a rich-text editor that autocorrects quotes. Straight quotes become curly quotes, and prompts arrive mangled when copied. Keep prompts in markdown or plain text end to end.
+
+---
+
+## Hosting
+
+`docs/` is the whole site — one HTML file plus a config. Both hosts serve the same bytes from the same folder, so there is only ever one build to keep straight.
+
+**GitHub Pages** — Settings → Pages → source `main` / `/docs`. Already configured; redeploys on push.
+
+**Vercel** — import the repo and set **Root Directory** to `docs`, with no build command and no framework preset. `docs/vercel.json` supplies the response headers. Redeploys on push.
+
+Anywhere else: upload `docs/index.html`. It has no server-side dependency — the routing is all hash-based, so a plain static host is enough.
+
+---
+
+## License
+
+[MIT](LICENSE). The prompts, the process, and the site are yours to use, adapt, and teach from. Attribution appreciated, not required.
