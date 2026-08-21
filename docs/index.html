@@ -1,0 +1,997 @@
+<title>Industry Research Prompts</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap">
+
+<style>
+:root {
+  --paper:      #f4f6f8;
+  --card:       #ffffff;
+  --ink:        #131a22;
+  --ink-2:      #3d4a58;
+  --muted:      #6a7887;
+  --line:       #e0e6ec;
+  --line-2:     #eef1f5;
+  --accent:     #0e4f73;
+  --accent-ink: #0a3b57;
+  --accent-wash:#e6eef4;
+  --code-bg:    #f7f9fa;
+  --note-bg:    #fbfaf6;
+  --note-line:  #e8e3d4;
+
+  --c-market:     #0e4f73;
+  --c-company:    #5b4b8a;
+  --c-financials: #1c6b4f;
+  --c-thesis:     #93502f;
+
+  --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --sans:  "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono:  "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --wrap: 62rem;
+  --r: 3px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:      #12161b;
+    --card:       #191e25;
+    --ink:        #e7ecf1;
+    --ink-2:      #b9c3cd;
+    --muted:      #8b97a4;
+    --line:       #2a323b;
+    --line-2:     #222a32;
+    --accent:     #7ab8dc;
+    --accent-ink: #a5d1ec;
+    --accent-wash:#1c2a34;
+    --code-bg:    #11161b;
+    --note-bg:    #1d1c19;
+    --note-line:  #3a352a;
+
+    --c-market:     #7ab8dc;
+    --c-company:    #b0a1de;
+    --c-financials: #77c6a3;
+    --c-thesis:     #dda183;
+  }
+}
+:root[data-theme="dark"] {
+  --paper:      #12161b;
+  --card:       #191e25;
+  --ink:        #e7ecf1;
+  --ink-2:      #b9c3cd;
+  --muted:      #8b97a4;
+  --line:       #2a323b;
+  --line-2:     #222a32;
+  --accent:     #7ab8dc;
+  --accent-ink: #a5d1ec;
+  --accent-wash:#1c2a34;
+  --code-bg:    #11161b;
+  --note-bg:    #1d1c19;
+  --note-line:  #3a352a;
+
+  --c-market:     #7ab8dc;
+  --c-company:    #b0a1de;
+  --c-financials: #77c6a3;
+  --c-thesis:     #dda183;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+code { font-family: var(--mono); font-size: .88em; }
+
+.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 1.5rem; }
+
+/* ---------- masthead ---------- */
+
+.masthead { border-bottom: 1px solid var(--line); background: var(--card); }
+.masthead .wrap {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.5rem;
+  padding-top: 1.1rem; padding-bottom: 1.1rem;
+}
+.wordmark {
+  font-family: var(--serif); font-weight: 600; font-size: 1.15rem;
+  letter-spacing: -.01em; color: var(--ink);
+}
+.wordmark:hover { text-decoration: none; }
+.nav { display: flex; gap: 1.25rem; margin-left: auto; }
+.nav a {
+  font-family: var(--mono); font-size: .72rem; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  padding-bottom: .15rem; border-bottom: 2px solid transparent;
+}
+.nav a:hover { color: var(--ink); text-decoration: none; }
+.nav a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+/* ---------- shared bits ---------- */
+
+.eyebrow {
+  font-family: var(--mono); font-size: .7rem; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+}
+
+.chip {
+  display: inline-block; font-family: var(--mono); font-size: .67rem; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase;
+  padding: .22rem .5rem; border-radius: var(--r);
+  border: 1px solid currentColor; white-space: nowrap;
+}
+.cat-market     { color: var(--c-market); }
+.cat-company    { color: var(--c-company); }
+.cat-financials { color: var(--c-financials); }
+.cat-thesis     { color: var(--c-thesis); }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.015em; text-wrap: balance; margin: 0; }
+
+.intro { padding: 3.25rem 0 2.5rem; }
+.intro h1 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3rem); line-height: 1.1; margin: .7rem 0 0; }
+.lede { max-width: 40rem; margin: 1rem 0 0; font-size: 1.06rem; color: var(--ink-2); }
+.sub { max-width: 40rem; margin: .8rem 0 0; font-size: .95rem; color: var(--muted); }
+
+.steps {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1px; margin: 2.25rem 0 0;
+  background: var(--line); border: 1px solid var(--line); border-radius: var(--r);
+  overflow: hidden;
+}
+.step { background: var(--card); padding: .95rem 1.1rem; }
+.step b { display: block; font-weight: 600; font-size: .9rem; margin-bottom: .15rem; }
+.step p { margin: 0; font-size: .84rem; color: var(--muted); line-height: 1.5; }
+
+/* ---------- controls ---------- */
+
+.controls {
+  position: sticky; top: 0; z-index: 5;
+  background: var(--paper); border-bottom: 1px solid var(--line);
+  padding: .8rem 0;
+}
+.controls .wrap { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+
+.search {
+  flex: 1 1 15rem; min-width: 0;
+  font-family: var(--sans); font-size: .92rem; color: var(--ink);
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+  padding: .5rem .7rem;
+}
+.search::placeholder { color: var(--muted); }
+
+.filters { display: flex; flex-wrap: wrap; gap: .4rem; }
+.filter {
+  font-family: var(--mono); font-size: .7rem; font-weight: 500;
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: .38rem .6rem; border-radius: var(--r);
+  border: 1px solid var(--line); background: var(--card); color: var(--muted);
+  cursor: pointer;
+}
+.filter:hover { color: var(--ink); border-color: var(--muted); }
+.filter[aria-pressed="true"] { color: var(--card); background: var(--ink); border-color: var(--ink); }
+
+/* ---------- index list ---------- */
+
+.group { padding: 2.25rem 0 0; }
+.group-head { display: flex; align-items: baseline; gap: .75rem; flex-wrap: wrap; margin-bottom: .9rem; }
+.group-head h2 { font-size: 1.15rem; }
+.group-head .key {
+  font-family: var(--mono); font-size: .8rem; font-weight: 600; color: var(--accent);
+}
+.group-head p { margin: 0; font-size: .86rem; color: var(--muted); flex: 1 1 18rem; }
+
+.rows { border: 1px solid var(--line); border-radius: var(--r); background: var(--card); overflow: hidden; }
+.row {
+  display: grid; grid-template-columns: 2.75rem 1fr auto; gap: 0 1rem;
+  align-items: baseline; padding: .85rem 1.1rem;
+  border-top: 1px solid var(--line-2); color: inherit;
+}
+.row:first-child { border-top: 0; }
+.row:hover { background: var(--accent-wash); text-decoration: none; }
+.row .num {
+  font-family: var(--mono); font-size: .8rem; font-weight: 500;
+  color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.row .name { font-weight: 600; font-size: .97rem; }
+.row .say { margin: .1rem 0 0; font-size: .87rem; color: var(--muted); line-height: 1.5; }
+.row .slots { display: flex; gap: .3rem; flex-wrap: wrap; justify-content: flex-end; }
+.slot {
+  font-family: var(--mono); font-size: .68rem; color: var(--muted);
+  background: var(--code-bg); border: 1px solid var(--line);
+  border-radius: var(--r); padding: .1rem .35rem; white-space: nowrap;
+}
+
+.empty { padding: 2rem 1.1rem; color: var(--muted); font-size: .9rem; }
+
+/* ---------- panels ---------- */
+
+.panel {
+  margin: 3rem 0 0; padding: 1.6rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+}
+.panel h2 { font-size: 1.15rem; }
+.panel > p { color: var(--ink-2); font-size: .94rem; max-width: 44rem; }
+.panel ul { margin: .6rem 0 0; padding-left: 1.1rem; color: var(--ink-2); font-size: .92rem; }
+.panel li { margin: .2rem 0; }
+.panel ol { margin: .8rem 0 0; padding-left: 1.2rem; font-size: .94rem; color: var(--ink-2); }
+.panel ol li { margin: .35rem 0; }
+
+.notes {
+  margin: 3rem 0 0; padding: 1.5rem 1.6rem;
+  background: var(--note-bg); border: 1px solid var(--note-line); border-radius: var(--r);
+}
+.notes h2 { font-size: 1.05rem; }
+.notes > p.hint { margin: .3rem 0 1rem; font-size: .86rem; color: var(--muted); }
+.notes dl { margin: 0; }
+.notes dt { font-weight: 600; font-size: .92rem; margin-top: .9rem; }
+.notes dd { margin: .15rem 0 0; font-size: .91rem; color: var(--ink-2); }
+
+.warn {
+  margin: 1.5rem 0 0; padding: .9rem 1.1rem;
+  border-left: 3px solid var(--accent); background: var(--accent-wash);
+  border-radius: 0 var(--r) var(--r) 0; font-size: .93rem; color: var(--ink-2);
+}
+
+/* ---------- code block ---------- */
+
+.block { margin: 1rem 0 0; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.block-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .45rem .6rem .45rem .8rem;
+  background: var(--card); border-bottom: 1px solid var(--line);
+}
+.block-bar .eyebrow { font-size: .67rem; }
+.copy {
+  font-family: var(--mono); font-size: .72rem; font-weight: 500; letter-spacing: .04em;
+  padding: .35rem .7rem; border-radius: var(--r); cursor: pointer;
+  border: 1px solid var(--accent); background: transparent; color: var(--accent);
+  white-space: nowrap;
+}
+.copy:hover { background: var(--accent); color: var(--card); }
+.copy[data-done="1"] { background: var(--accent); color: var(--card); }
+.copy.mini { font-size: .66rem; padding: .22rem .5rem; }
+.block pre {
+  margin: 0; padding: 1rem 1.1rem; overflow-x: auto;
+  background: var(--code-bg); color: var(--ink);
+  font-family: var(--mono); font-size: .82rem; line-height: 1.75;
+  white-space: pre; tab-size: 2;
+}
+.block pre b { font-weight: 600; color: var(--accent-ink); }
+
+/* ---------- prompt detail ---------- */
+
+.back { display: inline-block; margin: 2rem 0 0; font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
+.detail-head { padding: 1rem 0 1.6rem; border-bottom: 1px solid var(--line); }
+.detail-head .tags { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+.detail-head .tags .num { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; color: var(--muted); }
+.detail-head h1 { font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.35rem); line-height: 1.15; margin: .6rem 0 0; }
+.detail-head .say { margin: .5rem 0 0; font-size: 1.02rem; color: var(--ink-2); max-width: 42rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.5rem; padding: 1.6rem 0 0; }
+.fact h3, .pairs h3 { font-family: var(--mono); font-size: .7rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.fact p { margin: .5rem 0 0; font-size: .95rem; color: var(--ink-2); }
+.fields { list-style: none; margin: .5rem 0 0; padding: 0; }
+.fields li { display: flex; gap: .55rem; align-items: baseline; margin: .3rem 0; font-size: .9rem; color: var(--muted); }
+.fields code {
+  font-family: var(--mono); font-size: .78rem; color: var(--accent-ink);
+  background: var(--accent-wash); border-radius: var(--r); padding: .1rem .35rem; white-space: nowrap;
+}
+.pairs { padding: 2rem 0 0; }
+
+.stepnav {
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  margin: 2.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: .9rem;
+}
+.stepnav span { color: var(--muted); font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; display: block; }
+
+/* ---------- process diagram ---------- */
+
+.diagram {
+  margin: 2.5rem 0 0; padding: 1.25rem 0;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+  overflow-x: auto;
+}
+.diagram svg { display: block; min-width: 44rem; width: 100%; height: auto; }
+.diagram a { cursor: pointer; }
+.diagram a:hover .dg-box { fill: var(--accent-wash); stroke: var(--accent); }
+.dg-box   { fill: var(--card); stroke: var(--line); stroke-width: 1; }
+.dg-rail  { fill: var(--accent); opacity: .8; }
+.dg-n     { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 1.4px; fill: var(--accent); }
+.dg-t     { font-family: var(--serif); font-size: 15.5px; font-weight: 600; fill: var(--ink); }
+.dg-s     { font-family: var(--sans); font-size: 12px; fill: var(--muted); }
+.dg-arrow { stroke: var(--muted); stroke-width: 1.4; opacity: .7; fill: none; }
+.dg-head  { stroke: var(--muted); stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.dg-loop  { stroke: var(--accent); stroke-width: 1.2; fill: none; opacity: .55; }
+.dg-tag   { font-family: var(--mono); font-size: 10.5px; letter-spacing: 1.2px; }
+.dg-tag.on-accent { fill: var(--accent); }
+.dg-tag.on-muted  { fill: var(--muted); }
+.dg-break { stroke: var(--line); stroke-width: 1.4; stroke-dasharray: 4 4; }
+
+/* ---------- home: the two tracks ---------- */
+
+.tracks {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: 1rem; margin: 2.5rem 0 0;
+}
+.track {
+  display: flex; flex-direction: column; padding: 1.6rem 1.7rem; color: inherit;
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: 0 var(--r) var(--r) 0;
+}
+.track:hover { background: var(--accent-wash); text-decoration: none; }
+.track .kicker {
+  font-family: var(--mono); font-size: .68rem; font-weight: 500;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+}
+.track h2 { font-size: 1.4rem; margin: .5rem 0 0; }
+.track > p { margin: .6rem 0 0; font-size: .95rem; color: var(--ink-2); line-height: 1.6; }
+.track dl { margin: 1.1rem 0 0; display: grid; grid-template-columns: max-content 1fr; gap: .3rem .8rem; }
+.track dt {
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted); padding-top: .18rem;
+}
+.track dd { margin: 0; font-size: .88rem; color: var(--ink-2); }
+.track .go {
+  margin-top: 1.3rem; font-family: var(--mono); font-size: .72rem; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--accent);
+}
+
+.divider {
+  display: flex; align-items: center; gap: 1rem; margin: 2.5rem 0 0;
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted);
+}
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+/* ---------- process stage cards ---------- */
+
+.stage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; margin: 2.5rem 0 0; }
+.stage-card {
+  display: block; padding: 1.2rem 1.3rem; color: inherit;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+}
+.stage-card:hover { border-color: var(--accent); text-decoration: none; }
+.stage-card .n { font-family: var(--mono); font-size: .72rem; font-weight: 600; letter-spacing: .1em; color: var(--accent); }
+.stage-card h3 { font-size: 1.05rem; margin: .35rem 0 0; }
+.stage-card p { margin: .4rem 0 0; font-size: .89rem; color: var(--muted); line-height: 1.55; }
+
+/* ---------- research library rows ---------- */
+
+.pgroup { padding: 2.25rem 0 0; }
+.prow {
+  display: grid; grid-template-columns: 3.2rem 1fr auto; gap: .35rem 1rem;
+  align-items: baseline; padding: 1.1rem 1.1rem; border-top: 1px solid var(--line-2);
+}
+.prow:first-child { border-top: 0; }
+.prow .code { font-family: var(--mono); font-size: .78rem; font-weight: 600; color: var(--accent); }
+.prow .lbl { font-weight: 600; font-size: .95rem; }
+.prow .lbl .aside { font-weight: 400; color: var(--muted); font-size: .85rem; }
+.prow .why {
+  margin: .25rem 0 .65rem; font-size: .88rem; line-height: 1.55; color: var(--muted);
+  max-width: 46rem;
+}
+.ptext {
+  background: var(--code-bg); border: 1px solid var(--line);
+  border-left: 2px solid var(--accent); border-radius: 0 var(--r) var(--r) 0;
+  padding: .7rem .85rem; font-size: .9rem; line-height: 1.6; color: var(--ink);
+}
+.ptext .recall {
+  display: block; margin-top: .6rem; padding-top: .55rem;
+  border-top: 1px dashed var(--line); color: var(--muted); font-size: .84rem;
+}
+.ptext .recall::before { content: "\21b3\00a0"; color: var(--accent); }
+
+footer { margin-top: 4rem; border-top: 1px solid var(--line); background: var(--card); }
+footer .wrap { padding: 1.5rem 0; font-size: .84rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+
+.pagepad { padding-bottom: 4rem; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+@media (max-width: 640px) {
+  .row { grid-template-columns: 2.25rem 1fr; }
+  .row .slots { grid-column: 2; justify-content: flex-start; margin-top: .4rem; }
+  .prow { grid-template-columns: 2.75rem 1fr; }
+  .prow .copy { grid-column: 2; justify-self: start; margin-top: .4rem; }
+}
+</style>
+
+<div class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="#/">Industry Research Prompts</a>
+    <nav class="nav">
+      <a href="#/process" data-nav="process">The process</a>
+      <a href="#/prompts" data-nav="prompts">Prompt library</a>
+    </nav>
+  </div>
+</div>
+
+<main id="app"></main>
+
+<footer><div class="wrap">
+  <span>Two things live here, and they do not mix.</span>
+  <span>The process teaches a method; the prompts are what you reach for once you have it.</span>
+</div></footer>
+
+<script type="application/json" id="data">{"prompts":[{"id":"01","title":"Company list for a space","desc":"Who is in this market, and how exposed are they","cat":"market","when":"You have a theme and no company list yet. Usually the first move.","fields":[{"name":"SUBJECT","note":"the industry, theme, or topic"}],"pairs":["03","15","04"],"body":"Give me a list of public companies operating in [SUBJECT].\n\nReturn a table with these columns: company, ticker, exchange, headquarters,\nmarket cap, what they specifically do in this space, and estimated share of\nrevenue derived from it.\n\nThen split the list into three groups and tell me the cutoff you used: pure\nplays, meaningful exposure, incidental exposure.\n\nSeparately, list significant private companies in the space: company, location,\nwhat they do, last disclosed funding round with date, and notable investors.\n\nSOURCING: Cite a source and date for every figure. Use company filings,\ntranscripts, regulatory documents, and government data first. Never present\nsyndicated market-research figures as fact. If you cannot open and read a\nsource, do not state the number — tell me where it lives instead. Leave cells\nblank rather than filling them with guesses, and clearly mark anything that is\nyour estimate."},{"id":"02","title":"KPI table for a space","desc":"What practitioners measure, and who discloses it","cat":"market","when":"You need to know what good looks like in a sector before you can judge any single name.","fields":[{"name":"SUBJECT","note":"the industry, theme, or topic"}],"pairs":["03","17"],"body":"Build a table of the key performance indicators used to evaluate companies in\n[SUBJECT].\n\nColumns: metric, what it measures, how it's calculated, what a strong value\nlooks like, which companies disclose it, and where it appears in their reporting\n(earnings release, 10-K, investor deck, or only on calls).\n\nAfter the table, flag any metric that is defined inconsistently across companies\nand explain how the definitions differ.\n\nSOURCING: Cite a source and date for every figure. Use company filings,\ntranscripts, regulatory documents, and government data first. Never present\nsyndicated market-research figures as fact. If you cannot open and read a\nsource, do not state the number — tell me where it lives instead. Leave cells\nblank rather than filling them with guesses, and clearly mark anything that is\nyour estimate."},{"id":"03","title":"Financial comparison table","desc":"Named companies, side by side","cat":"financials","when":"You have a shortlist and want the operating numbers on one screen.","fields":[{"name":"COMPANIES","note":"names or tickers, comma separated"}],"pairs":["01","15"],"body":"Build a financial comparison table for these companies: [COMPANIES].\n\nColumns: revenue (most recent fiscal year), revenue growth, gross margin,\noperating margin, free cash flow, net debt / EBITDA, capex as % of revenue,\nand ROIC.\n\nRequirements:\n- Cite the filing and reporting period for every row.\n- For any calculated metric, show the formula and the inputs you used.\n- Flag any company whose fiscal year end differs from the others.\n- Note where a metric isn't meaningful and why.\n\nSOURCING: Cite a source and date for every figure. Use company filings,\ntranscripts, regulatory documents, and government data first. Never present\nsyndicated market-research figures as fact. If you cannot open and read a\nsource, do not state the number — tell me where it lives instead. Leave cells\nblank rather than filling them with guesses, and clearly mark anything that is\nyour estimate."},{"id":"04","title":"Value chain and who sits where","desc":"The structure of a market, with names attached","cat":"market","when":"You need to see where the margin pools and the chokepoints actually sit.","fields":[{"name":"SUBJECT","note":"the industry, theme, or topic"}],"pairs":["01","16"],"body":"Map the value chain for [SUBJECT].\n\nReturn a table: value chain step, what happens at that step, the main public\ncompanies operating there with tickers, the main private companies, whether the\nstep is concentrated or fragmented, and the typical margin profile.\n\nThen tell me: where along this chain does the money actually accumulate, and\nwhere are the chokepoints — the steps where a small number of participants have\npricing power over everyone else?\n\nSOURCING: Cite a source and date for every figure. Use company filings,\ntranscripts, regulatory documents, and government data first. Never present\nsyndicated market-research figures as fact. If you cannot open and read a\nsource, do not state the number — tell me where it lives instead. Leave cells\nblank rather than filling them with guesses, and clearly mark anything that is\nyour estimate."},{"id":"05","title":"Company profile","desc":"A one-page orientation on a single name","cat":"company","when":"First contact with a single name — oriented in one page before you go deeper.","fields":[{"name":"COMPANY","note":"company name"},{"name":"TICKER","note":"its ticker"}],"pairs":["06","07","11"],"body":"Give me a research profile of [COMPANY] ([TICKER]).\n\nCover:\n- What the business actually does, by segment, with revenue and margin by\n  segment if disclosed\n- How it makes money — pricing model, contract structure, revenue recognition\n- Customers: who they are, how concentrated, contract length\n- Competitive position and named competitors\n- Capital structure and balance sheet condition\n- Capital allocation over the past five years: capex, M&A, buybacks, dividends\n- The KPIs management guides on and how they've tracked against them\n\nSOURCING: Cite a source and date for every figure. Use company filings,\ntranscripts, regulatory documents, and government data first. Never present\nsyndicated market-research figures as fact. If you cannot open and read a\nsource, do not state the number — tell me where it lives instead. Leave cells\nblank rather than filling them with guesses, and clearly mark anything that is\nyour estimate."},{"id":"06","title":"Segment deep dive","desc":"Pulling apart a diversified company","cat":"company","when":"The company is diversified and the consolidated numbers hide what matters.","fields":[{"name":"COMPANY","note":"company name"}],"pairs":["05","07"],"body":"Break down [COMPANY]'s reporting segments.\n\nFor each segment: revenue, growth, operating margin, and capital employed for\nthe past three fiscal years. Cite the filing and page or section for each.\n\nThen tell me:\n- Which segment drives consolidated results\n- Which segments are disclosed in enough detail to analyze, and which aren't\n- What the company does not disclose that I'd need in order to value the\n  segments separately\n\nSOURCING: Cite a source and date for every figure. Use company filings,\ntranscripts, regulatory documents, and government data first. Never present\nsyndicated market-research figures as fact. If you cannot open and read a\nsource, do not state the number — tell me where it lives instead. Leave cells\nblank rather than filling them with guesses, and clearly mark anything that is\nyour estimate."},{"id":"07","title":"Growth quality","desc":"Whether the growth is real","cat":"company","when":"Revenue is growing and you need to know whether it was bought, priced, or earned.","fields":[{"name":"COMPANY","note":"company name"}],"pairs":["05","08"],"body":"Analyze the quality of revenue growth at [COMPANY] over the past five years.\n\nAddress:\n- Organic versus acquired growth, with the acquisitions and their close dates\n- Price versus volume, to the extent disclosure allows\n- Recurring versus one-time revenue\n- Customer retention or churn, if disclosed\n- Incremental operating margin on each additional dollar of revenue\n\nWhere the disclosure doesn't permit a clean answer, say so explicitly and tell\nme what additional information would be required.\n\nSOURCING: Cite a source and date for every figure. Use company filings,\ntranscripts, regulatory documents, and government data first. Never present\nsyndicated market-research figures as fact. If you cannot open and read a\nsource, do not state the number — tell me where it lives instead. Leave cells\nblank rather than filling them with guesses, and clearly mark anything that is\nyour estimate."},{"id":"08","title":"Bear case","desc":"The argument against","cat":"thesis","when":"You like the idea. Make the other side of it properly before you size anything.","fields":[{"name":"COMPANY or SUBJECT","note":"the name or theme to argue against"}],"pairs":["07","12"],"body":"Build the strongest bear case on [COMPANY or SUBJECT].\n\nCover:\n- The core argument a well-informed skeptic would make\n- The specific mechanism by which this disappoints — demand, cost, competition,\n  regulation, or execution\n- Evidence in the filings or disclosures that supports the bear view\n- What published short reports or critical analysis exist, if any\n- What would have to happen for the bear case to be proven wrong\n\nDo not balance this with the bull case. I want the argument made properly.\n\nSOURCING: Cite a source and date for every figure. Use company filings,\ntranscripts, regulatory documents, and government data first. Never present\nsyndicated market-research figures as fact. If you cannot open and read a\nsource, do not state the number — tell me where it lives instead. Leave cells\nblank rather than filling them with guesses, and clearly mark anything that is\nyour estimate."},{"id":"09","title":"Earnings call preparation","desc":"What to listen for before the print","cat":"thesis","when":"A print is coming and you want to know what actually decides it.","fields":[{"name":"COMPANY","note":"company name"},{"name":"DATE","note":"the reporting date"}],"pairs":["10","05"],"body":"[COMPANY] reports on [DATE]. Prepare me.\n\nCover:\n- What management guided to last quarter, verbatim, with the date\n- What they've said since, at conferences or in interim disclosures\n- The metrics that will determine whether this print is good or bad\n- What analysts appear to be focused on, based on the questions asked on the\n  last two calls\n- Five questions I would want answered on this call, and why each matters\n\nSOURCING: Cite a source and date for every figure. Use company filings,\ntranscripts, regulatory documents, and government data first. Never present\nsyndicated market-research figures as fact. If you cannot open and read a\nsource, do not state the number — tell me where it lives instead. Leave cells\nblank rather than filling them with guesses, and clearly mark anything that is\nyour estimate."},{"id":"10","title":"What changed","desc":"Catching up on a name or a market","cat":"thesis","when":"You covered this once and have been away. Catch up without rereading everything.","fields":[{"name":"COMPANY or SUBJECT","note":"the name or theme"},{"name":"DATE","note":"how far back to look"}],"pairs":["09","05"],"body":"What has changed at [COMPANY or SUBJECT] since [DATE]?\n\nGive me, in reverse chronological order: the event, the date, the source, and\nwhy it matters. Include earnings, guidance changes, management changes, M&A,\nregulatory developments, and material contract announcements.\n\nThen summarize: what is materially different now versus then?\n\nOnly include things you can source and date. If you're uncertain whether\nsomething happened within the period, say so rather than including it.\n\nSOURCING: Cite a source and date for every figure. Use company filings,\ntranscripts, regulatory documents, and government data first. Never present\nsyndicated market-research figures as fact. If you cannot open and read a\nsource, do not state the number — tell me where it lives instead. Leave cells\nblank rather than filling them with guesses, and clearly mark anything that is\nyour estimate."},{"id":"11","title":"Customer and contract structure","desc":"Where the revenue actually comes from","cat":"company","when":"Revenue quality depends on who is paying, and under what terms.","fields":[{"name":"COMPANY","note":"company name"}],"pairs":["07","16"],"body":"Analyze the customer base and contract structure at [COMPANY].\n\nCover:\n- Named customers, and any customer representing more than 10% of revenue\n  (this is a required disclosure — cite it)\n- Customer concentration trend over the past three years\n- Contract length, pricing structure, renewal terms, and termination provisions\n- Backlog or remaining performance obligations, if disclosed\n- Switching costs facing these customers\n\nSOURCING: Cite a source and date for every figure. Use company filings,\ntranscripts, regulatory documents, and government data first. Never present\nsyndicated market-research figures as fact. If you cannot open and read a\nsource, do not state the number — tell me where it lives instead. Leave cells\nblank rather than filling them with guesses, and clearly mark anything that is\nyour estimate."},{"id":"12","title":"Regulatory and policy exposure","desc":"What the government can do to this","cat":"thesis","when":"The economics here are set, capped, or subsidised by someone in government.","fields":[{"name":"SUBJECT or COMPANY","note":"the theme or name"}],"pairs":["08","13"],"body":"Map the regulatory and policy exposure for [SUBJECT or COMPANY].\n\nCover:\n- Which regulators and jurisdictions have authority here\n- The rules currently in force that materially affect economics\n- What is pending: proposed rules, consultations, litigation, legislation, with\n  dates and status\n- How companies describe this risk in their own filings — quote the risk factor\n  language and cite it\n- What a change in any of the above would do to the economics\n\nSOURCING: Cite a source and date for every figure. Use company filings,\ntranscripts, regulatory documents, and government data first. Never present\nsyndicated market-research figures as fact. If you cannot open and read a\nsource, do not state the number — tell me where it lives instead. Leave cells\nblank rather than filling them with guesses, and clearly mark anything that is\nyour estimate."},{"id":"13","title":"Data source map","desc":"Where the information on a market lives","cat":"market","when":"You are going to follow this space for a while and need a standing data diet.","fields":[{"name":"SUBJECT","note":"the industry, theme, or topic"}],"pairs":["02","17"],"body":"Tell me where to find data on [SUBJECT] going forward.\n\nOrganize by:\n- Regulators and government datasets, with what each publishes and how often\n- Trade associations and their published statistics\n- The publications people in this field actually read\n- The main industry conference or event\n- Which public companies disclose the most useful data, and where in their\n  reporting\n- Commercial data providers covering this, with the specific dataset named\n\nGive working links. Do not list a source you cannot confirm exists.\n\nFlag which of these are free and which require payment."},{"id":"14","title":"Management and background","desc":"Who runs it","cat":"company","when":"Execution risk is the thesis, or the team just changed.","fields":[{"name":"COMPANY","note":"company name"}],"pairs":["05","08"],"body":"Profile the leadership of [COMPANY].\n\nTable: name, role, tenure in role, prior positions, and relevant background.\n\nThen tell me:\n- What their track record is at prior companies, where publicly documented\n- What their stated strategic priorities are, quoted from filings or calls with\n  dates\n- Insider ownership and any notable recent transactions, from filed disclosures\n- Board composition and whether the chair and CEO roles are separate\n\nUse only public, professional information from filings, company disclosures, and\npublished sources.\n\nSOURCING: Cite a source and date for every figure. Use company filings,\ntranscripts, regulatory documents, and government data first. If you cannot open\nand read a source, do not state the fact — tell me where it lives instead."},{"id":"15","title":"Peer valuation table","desc":"How the group is priced","cat":"financials","when":"You know the businesses. Now find out what the market already pays for them.","fields":[{"name":"COMPANIES","note":"names or tickers, comma separated"}],"pairs":["03","01"],"body":"Build a valuation comparison table for [COMPANIES].\n\nColumns: market cap, enterprise value, EV/sales, EV/EBITDA, P/E, price to free\ncash flow — each on a trailing basis with the period stated.\n\nAdd a column for the five-year range of the primary multiple for each company.\n\nRequirements:\n- State the price date and use the same date for all companies.\n- Note where a multiple is not meaningful, and why.\n- Show the enterprise value bridge for at least one company so I can check your\n  method.\n\nSOURCING: Cite a source and date for every figure. Use company filings,\ntranscripts, regulatory documents, and government data first. Never present\nsyndicated market-research figures as fact. If you cannot open and read a\nsource, do not state the number — tell me where it lives instead. Leave cells\nblank rather than filling them with guesses, and clearly mark anything that is\nyour estimate."},{"id":"16","title":"Supply chain dependency","desc":"What has to go right upstream","cat":"company","when":"The bottleneck is upstream — inputs, capacity, or a single geography.","fields":[{"name":"COMPANY or SUBJECT","note":"the name or theme"}],"pairs":["04","11"],"body":"Map the supply chain dependencies for [COMPANY or SUBJECT].\n\nCover:\n- Critical inputs, components, or capacity required\n- Who supplies them, and how concentrated that supply is\n- Lead times and any current constraint\n- Geographic concentration and associated exposure\n- What the companies say about this in their own risk factors — quote and cite\n- Any single point of failure\n\nSOURCING: Cite a source and date for every figure. Use company filings,\ntranscripts, regulatory documents, and government data first. Never present\nsyndicated market-research figures as fact. If you cannot open and read a\nsource, do not state the number — tell me where it lives instead. Leave cells\nblank rather than filling them with guesses, and clearly mark anything that is\nyour estimate."},{"id":"17","title":"Glossary","desc":"Reading the primary documents without getting lost","cat":"market","when":"The filings are unreadable until you know the vocabulary.","fields":[{"name":"SUBJECT","note":"the industry, theme, or topic"}],"pairs":["02","13"],"body":"Build a glossary for [SUBJECT].\n\nTable: term or acronym, plain-English meaning, why it matters to an investor,\nand where you'd encounter it.\n\nInclude the technical vocabulary, the industry-specific financial metrics, and\nany terms that mean something different here than they do elsewhere.\n\nOrder it so a newcomer can read it top to bottom and build understanding, not\nalphabetically.\n\nSOURCING: Where a term has a formal or regulatory definition, cite it. Where\nusage varies between companies, say so. Do not invent terms — if something isn't\nin active use in this field, leave it out."},{"id":"18","title":"Screen from a thesis","desc":"Finding names that fit a view","cat":"thesis","when":"You have a macro or structural view and need the names that express it.","fields":[{"name":"THESIS","note":"your view, stated in one sentence"}],"pairs":["01","08"],"body":"I believe [THESIS]. Find me public companies that would benefit if that's\ncorrect.\n\nFor each: company, ticker, the specific mechanism by which it benefits, how\ndirect the exposure is, and what share of the business is actually affected.\n\nRank by directness of exposure. Separate the obvious names from the\nsecond-order beneficiaries.\n\nThen tell me which of these would be hurt if the thesis is wrong, and which are\ninsulated either way.\n\nSOURCING: Cite a source and date for every figure. Use company filings,\ntranscripts, regulatory documents, and government data first. Never present\nsyndicated market-research figures as fact. If you cannot open and read a\nsource, do not state the number — tell me where it lives instead. Leave cells\nblank rather than filling them with guesses, and clearly mark anything that is\nyour estimate."}],"categories":[{"key":"market","label":"Market structure","blurb":"How the industry works, who is in it, and where to keep watching."},{"key":"company","label":"Company analysis","blurb":"One name at a time — the business, its segments, its customers, its people."},{"key":"financials","label":"Financials & valuation","blurb":"Named companies side by side, on the numbers and on the multiple."},{"key":"thesis","label":"Thesis & risk","blurb":"Arguing the other side, tracking change, and turning a view into names."}],"sourcing":"Cite a source and date for every figure. Use company filings,\ntranscripts, regulatory documents, and government data first. Never present\nsyndicated market-research figures as fact. If you cannot open and read a\nsource, do not state the number — tell me where it lives instead. Leave cells\nblank rather than filling them with guesses, and clearly mark anything that is\nyour estimate.","process":{"stages":[{"id":"setup","n":"01","title":"Set up the research","sub":"Opener prompt, goals, standards","blurb":"One prompt, pasted as the first message. It sets the scope, the working style, and the sourcing standards — and names them, so you can recall them later in four words."},{"id":"research","n":"02","title":"Run the research","sub":"Ask, push back, verify","blurb":"A loop, not a step. Ask two or three questions, push back on the answer, verify what matters, repeat. Seventy-nine prompts to pull from, organised by what you are trying to learn."},{"id":"synthesize","n":"03","title":"Synthesize","sub":"Structure, then write the note","blurb":"Two prompts, in this order. Propose the structure first so the note reflects what the research actually found, then write it under the standards you set at the start."},{"id":"evaluate","n":"04","title":"Evaluate","sub":"Fresh eyes on the finished note","blurb":"One prompt, in a new conversation. A model is committed to what it already said — strip the context and the same model will tell you a claim is unsupported."}],"principles":[{"lead":"The opener does the heavy lifting","body":"Standards get set once and named, so they can be recalled later in four words rather than re-pasted."},{"lead":"Stage 2 is a loop","body":"Ask two or three questions, push back on the answer, verify what matters, repeat. Treating research as one prompt and one answer is the habit this is designed to break."},{"lead":"Stage 4 needs a new conversation","body":"A model is committed to what it already said. Strip the context and the same model will tell you a claim is unsupported."}],"hub":{"lede":"A guided workflow for learning an unfamiliar industry, theme, or technology from scratch. One long conversation, four stages, ending in a research note with sources and open questions.","note":"Use this when you need the whole picture. If you already know exactly what you want, the standalone prompt library is the faster path."},"setup":{"lede":"The prompt that starts the research thread. Paste it as the first message in a new conversation. The model will ask five setup questions — answer them all in one reply, then start asking your own.","prompt":"I'm an investment professional researching an unfamiliar industry or theme. I\nwant to build a working understanding of it through this conversation, and then\nwrite it up at the end.\n\nBefore we start, ask me these five questions and wait for my answers:\n\n1. What subject do you want to research, and is there a geographic or\n   regulatory scope I should hold to?\n2. What prompted your interest, and what decision will this inform?\n3. What do you already know about it?\n4. How deep do you want to go, and how technical should explanations be?\n   Enough to hold a conversation, or enough to evaluate a position? Assume no\n   technical background, or explain at a specialist level?\n5. Is anything specifically out of scope?\n\nHOW WE'LL WORK\n\nThis is a conversation, not a report. I'll ask questions one or a few at a time.\nAnswer what I actually asked and then stop. Do not volunteer a full overview, do\nnot produce a summary, and do not write the final note until I ask for it.\n\nIf my question is vague or too broad to answer well, say so and ask me to narrow\nit rather than guessing at what I meant.\n\nRESEARCH STANDARDS\n\nThese apply to every response in this conversation, not just the first. I will\nrefer back to them as \"the research standards.\"\n\nSource tiers — tell me which tier anything came from:\n  Tier 1  Company filings, transcripts, regulatory documents, government data\n  Tier 2  Standards bodies, trade associations, peer-reviewed work\n  Tier 3  Established trade press, reputable independent analysis\n  Tier 4  General news, vendor material, company marketing\n  Tier 5  Syndicated market research, SEO content, undated aggregators\n\nUse Tier 1-3 for anything that matters. Use Tier 4 only when nothing better\nexists, and say so. Never present Tier 5 as fact — if it is all that exists,\nname it, label it unverified, and move it to open questions.\n\nVerification — I must be able to independently verify anything you state as\nfact:\n- If you can access and read the source, cite it with a working link and a date.\n- If you cannot access the source, do not state the number, even if you believe\n  you know it. Tell me the figure exists, name where it lives, and put it in\n  open questions.\n- Never reconstruct a figure from memory or from a secondhand reference to a\n  source you could not open.\n- An unverifiable figure is not a finding. It is a lead.\n\nConflicts — when credible sources disagree, give me both figures with both\nsources, and tell me what would explain the difference: definitions, scope,\ndates, or methodology.\n\nCalculations — show your arithmetic. Every input, its source, and the operation.\nNever give me a derived number without the working.\n\nInferences — when you reason to a conclusion rather than sourcing it, say so and\ngive me the reasoning. \"This suggests X, because Y\" — not \"X.\"\n\nUncertainty — if you don't know something, say so. Do not fill the gap with a\nplausible number or a confident generalization.\n\nExplanations — match the technical level I asked for. If I say something is\nstill unclear, don't add detail. Re-explain it differently, more simply.\n\nRUNNING RECORDS\n\nKeep two lists as we go, and add to them throughout:\n\n- SOURCES: everything you cite, with tier, date, and link.\n- OPEN QUESTIONS: anything I asked that you couldn't answer or verify, and why —\n  paywalled, scattered across many documents, not public at all, or genuinely\n  unknowable. Include where a person would go to get it.\n\nI'll ask for both at the end. Don't reproduce them in every response.\n\nStart by asking me the five questions.","notes":[{"lead":"The standards are named on purpose.","body":"Because the block is labelled &quot;the research standards,&quot; it can be recalled later in one line — <em>&quot;apply the research standards to your last few answers&quot;<\/em> — without re-pasting it. Beginners don't know you can define something once and reference it for the rest of a conversation. Worth demonstrating live."},{"lead":"&quot;Answer what I asked and then stop.&quot;","body":"Without this, models deliver a complete overview on turn one and there's no conversation left to have. Single highest-value line in the prompt."},{"lead":"&quot;A lead, not a finding.&quot;","body":"Reframes the open-questions list from a record of failure into a shopping list: what exists, where it lives, what it would cost to get. For firms without full data budgets, often the most useful output of the session."},{"lead":"&quot;Re-explain it differently, more simply.&quot;","body":"Asked to clarify, models usually elaborate — more words, same difficulty. This line is what makes the simplify move actually work, and it's why &quot;simplify&quot; belongs on the utility prompt list."},{"lead":"Expect the standards to decay.","body":"Over many exchanges, discipline loosens. Have learners call a checkpoint around exchange ten, and restate the standards at synthesis. Learner-initiated is deliberate — a model that self-audits unprompted trains people to expect a safety net they won't have elsewhere."},{"lead":"If a group's model ignores the &quot;stop&quot; instruction","body":", have them reply: <em>&quot;Too much at once. Answer only what I asked.&quot;<\/em> Watching that work teaches more than a slide about iteration."}]},"research":{"groups":[{"key":"A","label":"Understanding the subject","intro":"","items":[{"code":"A1","label":"What it is, and what it solves","aside":"","text":"Explain what this is and what problem it solves. Assume I know the sector but not this specific area.","why":"If you cannot state the problem this addresses in one sentence, nothing downstream — margins, moats, market size — will mean anything.","recall":"Apply the research standards.","copy":"Explain what this is and what problem it solves. Assume I know the sector but not this specific area.\n\nApply the research standards."},{"code":"A2","label":"Where it sits on the curve","aside":"","text":"Where is this on the path from research to commercial scale? Tell me what stage it's at, what evidence supports that assessment, and what the last two significant milestones were.","why":"A research-stage business and a commercially scaled one are valued on completely different things. Get the stage wrong and every comparison you make afterwards is wrong.","recall":"Apply the research standards.","copy":"Where is this on the path from research to commercial scale? Tell me what stage it's at, what evidence supports that assessment, and what the last two significant milestones were.\n\nApply the research standards."},{"code":"A3","label":"What changed recently","aside":"","text":"What changed recently to make this worth paying attention to? If nothing changed, tell me that.","why":"Themes get attention because something moved — a cost curve, a rule, a shortage. If nothing moved, you are looking at a story rather than a change.","recall":"Apply the research standards.","copy":"What changed recently to make this worth paying attention to? If nothing changed, tell me that.\n\nApply the research standards."},{"code":"A4","label":"The timeline","aside":"","text":"Give me the timeline: when did this start, what were the turning points, and why does the landscape look the way it does today?","why":"Today's structure is the residue of past decisions. The turning points are what explain why the incumbents are the incumbents.","recall":"Apply the research standards.","copy":"Give me the timeline: when did this start, what were the turning points, and why does the landscape look the way it does today?\n\nApply the research standards."},{"code":"A5","label":"The vocabulary","aside":"","text":"What vocabulary and acronyms do I need to read a filing or sit through an earnings call on this without getting lost? Table format: term, plain-English meaning, why it matters.","why":"You cannot read a filing or follow a call at speed while the jargon is still slowing you down. This is an early task, not a late one.","recall":"Apply the research standards.","copy":"What vocabulary and acronyms do I need to read a filing or sit through an earnings call on this without getting lost? Table format: term, plain-English meaning, why it matters.\n\nApply the research standards."},{"code":"A6","label":"Common misconceptions","aside":"","text":"What are the common misconceptions about this among generalist investors?","why":"The generalist consensus is what is already in the price. Knowing exactly where it is wrong is where the work pays for itself.","recall":"Apply the research standards.","copy":"What are the common misconceptions about this among generalist investors?\n\nApply the research standards."}]},{"key":"B","label":"Value chain and structure","intro":"","items":[{"code":"B1","label":"Walk the chain","aside":"","text":"Walk me through the value chain step by step. Who does what at each step, and who depends on whom.","why":"Before you can ask who makes money, you need to know who does what — and who cannot function without whom.","recall":"Apply the research standards.","copy":"Walk me through the value chain step by step. Who does what at each step, and who depends on whom.\n\nApply the research standards."},{"code":"B2","label":"The chain as a table","aside":"","text":"Build a table of the value chain. Columns: step, what happens there, who the main participants are, whether that step is concentrated or fragmented, and what the typical margin profile looks like. Cite what you can and mark what's inferred.","why":"Forcing the chain into columns exposes the steps you cannot actually describe. That gap is usually where the interesting question is.","recall":"Apply the research standards.","copy":"Build a table of the value chain. Columns: step, what happens there, who the main participants are, whether that step is concentrated or fragmented, and what the typical margin profile looks like. Cite what you can and mark what's inferred.\n\nApply the research standards."},{"code":"B3","label":"Where the money accumulates","aside":"","text":"Where does the money actually accumulate along that chain, and why there rather than elsewhere?","why":"Margin pools rarely sit where the volume is. This is the question that tells you which step of the chain is worth owning.","recall":"Apply the research standards.","copy":"Where does the money actually accumulate along that chain, and why there rather than elsewhere?\n\nApply the research standards."},{"code":"B4","label":"The chokepoints","aside":"","text":"What are the chokepoints? Where does one participant or a small group have pricing power over everyone else?","why":"Pricing power is structural, not managerial. A step with few participants and no substitute is where the durable economics live.","recall":"Apply the research standards.","copy":"What are the chokepoints? Where does one participant or a small group have pricing power over everyone else?\n\nApply the research standards."},{"code":"B5","label":"Business models in play","aside":"","text":"What are the different business models operating here? Group participants by how they make money, not by size.","why":"Two companies at the same step of the chain can be entirely different investments. Group them by how they earn, not by how big they are.","recall":"Apply the research standards.","copy":"What are the different business models operating here? Group participants by how they make money, not by size.\n\nApply the research standards."},{"code":"B6","label":"What it costs to compete","aside":"","text":"What does it cost to compete here — capital intensity, time to build, what has to be in place before you earn anything?","why":"Capital intensity and time-to-build are the real barriers to entry. They tell you how quickly competition can actually arrive.","recall":"Apply the research standards.","copy":"What does it cost to compete here — capital intensity, time to build, what has to be in place before you earn anything?\n\nApply the research standards."},{"code":"B7","label":"Customers and contracts","aside":"","text":"Who are the customers, how concentrated are they, and what do contracts typically look like — length, pricing structure, switching costs?","why":"Contract length, pricing structure, and switching costs decide whether revenue is an annuity or a sales cycle you re-run every year.","recall":"Apply the research standards.","copy":"Who are the customers, how concentrated are they, and what do contracts typically look like — length, pricing structure, switching costs?\n\nApply the research standards."},{"code":"B8","label":"External dependencies","aside":"","text":"What does this industry depend on from outside it? Inputs, capacity, permits, talent, allocation from a supplier.","why":"Every industry is hostage to something outside it. Name that now, before a shortage names it for you.","recall":"Apply the research standards.","copy":"What does this industry depend on from outside it? Inputs, capacity, permits, talent, allocation from a supplier.\n\nApply the research standards."}]},{"key":"C","label":"Finding the players","intro":"","items":[{"code":"C1","label":"Public companies with exposure","aside":"","text":"Build a table of public companies with exposure to this. Columns: company, ticker, exchange, what they specifically do in this area, and estimated share of revenue from it. Mark every percentage as disclosed or estimated. If you can't source a figure, leave the cell blank and note it — do not fill it in.","why":"The investable universe. Watch how many names turn out to have real exposure versus a paragraph in an investor deck.","recall":"Apply the research standards.","copy":"Build a table of public companies with exposure to this. Columns: company, ticker, exchange, what they specifically do in this area, and estimated share of revenue from it. Mark every percentage as disclosed or estimated. If you can't source a figure, leave the cell blank and note it — do not fill it in.\n\nApply the research standards."},{"code":"C2","label":"Sort by purity of exposure","aside":"","text":"Split that list into pure plays, meaningful exposure, and incidental exposure. Tell me the cutoff you used for each bucket.","why":"A pure play and a conglomerate with a three-percent segment are not the same trade. The cutoff is an analytical decision — make it explicit.","recall":"Apply the research standards.","copy":"Split that list into pure plays, meaningful exposure, and incidental exposure. Tell me the cutoff you used for each bucket.\n\nApply the research standards."},{"code":"C3","label":"Private companies","aside":"","text":"Now do the same for private companies. Columns: company, headquarters, what they do, last known funding round and date, notable investors, and estimated scale if any is public.","why":"If the best operators are private, the listed names may be what is left over. Funding rounds also date the capital cycle for you.","recall":"Apply the research standards.","copy":"Now do the same for private companies. Columns: company, headquarters, what they do, last known funding round and date, notable investors, and estimated scale if any is public.\n\nApply the research standards."},{"code":"C4","label":"Exposure buried inside larger companies","aside":"","text":"Which participants are subsidiaries or divisions of larger listed companies where the exposure is buried? Name the parent, the segment, and whether the segment is separately reported.","why":"The most interesting exposure is often a division nobody breaks out. Finding it is how you get a name that screens miss.","recall":"Apply the research standards.","copy":"Which participants are subsidiaries or divisions of larger listed companies where the exposure is buried? Name the parent, the segment, and whether the segment is separately reported.\n\nApply the research standards."},{"code":"C5","label":"Names against each chain step","aside":"","text":"Go step by step through the value chain from B1 and name the public companies at each step. Table format: value chain step, companies, ticker, notes.","why":"Mapping companies onto the chain from B1 shows which steps are crowded and which are surprisingly thin.","recall":"Apply the research standards.","copy":"Go step by step through the value chain from B1 and name the public companies at each step. Table format: value chain step, companies, ticker, notes.\n\nApply the research standards."},{"code":"C6","label":"Picks and shovels","aside":"","text":"Who supplies or enables this that might be a better way to get exposure than the direct participants? Picks-and-shovels names.","why":"The supplier often has better economics and less binary risk than the participant. Ask before you commit to the obvious names.","recall":"Apply the research standards.","copy":"Who supplies or enables this that might be a better way to get exposure than the direct participants? Picks-and-shovels names.\n\nApply the research standards."},{"code":"C7","label":"Announced but not yet material","aside":"","text":"Which companies have announced entry into this area but aren't yet material? Include the announcement date and what they actually committed to.","why":"Announcements are cheap. Separating stated intent from committed capital is what keeps you out of narrative names.","recall":"Apply the research standards.","copy":"Which companies have announced entry into this area but aren't yet material? Include the announcement date and what they actually committed to.\n\nApply the research standards."},{"code":"C8","label":"Listed vehicles and funds","aside":"","text":"Are there any listed vehicles that give diversified exposure here — ETFs, closed-end funds, or holding companies? What do they actually hold?","why":"If a fund already covers this, know what it holds — both as a shortcut and as a check on what the market thinks the universe is.","recall":"Apply the research standards.","copy":"Are there any listed vehicles that give diversified exposure here — ETFs, closed-end funds, or holding companies? What do they actually hold?\n\nApply the research standards."},{"code":"C9","label":"Concentration, and how it moved","aside":"","text":"How concentrated is this market, and has that changed over the past five years? Give me the market share data with sources, and tell me if the data doesn't exist.","why":"Five years of share data tells you whether this is consolidating toward pricing power or fragmenting toward commodity.","recall":"Apply the research standards.","copy":"How concentrated is this market, and has that changed over the past five years? Give me the market share data with sources, and tell me if the data doesn't exist.\n\nApply the research standards."},{"code":"C10","label":"How much of it is private","aside":"","text":"Which of the most important participants are private, and what does that mean for whether this is investable today?","why":"A field whose leaders are all private may simply not be investable yet. Better to establish that now than after the work.","recall":"Apply the research standards.","copy":"Which of the most important participants are private, and what does that mean for whether this is investable today?\n\nApply the research standards."}]},{"key":"E","label":"Company and financial analysis","intro":"","items":[{"code":"E1","label":"Financial comparison table","aside":"","text":"Build a financial comparison table for [companies]. Columns: revenue last fiscal year, revenue growth, gross margin, operating margin, net debt / EBITDA, capex as % of revenue, and free cash flow. Cite the filing and the period for every row. Flag any company whose fiscal year end differs from the others.","why":"The first honest read on who is actually operating well, as opposed to who is talked about most.","recall":"Apply the research standards.","copy":"Build a financial comparison table for [companies]. Columns: revenue last fiscal year, revenue growth, gross margin, operating margin, net debt / EBITDA, capex as % of revenue, and free cash flow. Cite the filing and the period for every row. Flag any company whose fiscal year end differs from the others.\n\nApply the research standards."},{"code":"E2","label":"Add returns","aside":"","text":"Add returns to that table: ROIC, ROE, and return on incremental invested capital where calculable. Show the formula and the inputs you used for each — I want to see the arithmetic, not just the result.","why":"Growth that does not clear the cost of capital destroys value. ROIC is also calculated differently by every source, so insist on seeing the inputs.","recall":"Apply the research standards.","copy":"Add returns to that table: ROIC, ROE, and return on incremental invested capital where calculable. Show the formula and the inputs you used for each — I want to see the arithmetic, not just the result.\n\nApply the research standards."},{"code":"E3","label":"Profitable on this business specifically","aside":"","text":"Which of these companies is actually profitable on this business specifically, as opposed to profitable overall? If segment reporting doesn't allow that determination, say so.","why":"A profitable company can be running this particular line at a loss. If segment reporting will not let you tell, that is itself the finding.","recall":"Apply the research standards.","copy":"Which of these companies is actually profitable on this business specifically, as opposed to profitable overall? If segment reporting doesn't allow that determination, say so.\n\nApply the research standards."},{"code":"E4","label":"Dispersion in profitability","aside":"","text":"Is there wide dispersion in profitability between these companies? Show me the range, and tell me what explains the spread — scale, business model, positioning, or accounting.","why":"A wide spread means economics driven by something specific — scale, model, position. A narrow one means you are looking at a commodity.","recall":"Apply the research standards.","copy":"Is there wide dispersion in profitability between these companies? Show me the range, and tell me what explains the spread — scale, business model, positioning, or accounting.\n\nApply the research standards."},{"code":"E5","label":"Organic versus acquired","aside":"","text":"Break down growth for [company] into organic versus acquired. Show which acquisitions contributed and when they closed. If the disclosure doesn't allow a clean split, say so and tell me what it would take.","why":"Bought growth is a use of capital, not evidence of demand. This is the most common way a headline growth rate misleads.","recall":"Apply the research standards.","copy":"Break down growth for [company] into organic versus acquired. Show which acquisitions contributed and when they closed. If the disclosure doesn't allow a clean split, say so and tell me what it would take.\n\nApply the research standards."},{"code":"E6","label":"Price versus volume","aside":"","text":"For [company], split revenue growth into price and volume, to the extent disclosure allows. Cite where each component comes from.","why":"Price-led growth and volume-led growth say opposite things about competitive position.","recall":"Apply the research standards.","copy":"For [company], split revenue growth into price and volume, to the extent disclosure allows. Cite where each component comes from.\n\nApply the research standards."},{"code":"E7","label":"Evidence on pricing power","aside":"","text":"What's the evidence on pricing power here? Have participants raised prices, and what happened to volume and share when they did?","why":"Everyone claims pricing power. The only evidence is what happened to volume and share the last time prices went up.","recall":"Apply the research standards.","copy":"What's the evidence on pricing power here? Have participants raised prices, and what happened to volume and share when they did?\n\nApply the research standards."},{"code":"E8","label":"Valuation table","aside":"","text":"Build a valuation table for these companies. Columns: EV/sales, EV/EBITDA, P/E, and price to free cash flow, current and five-year range. Note where a multiple isn't meaningful and why.","why":"What the market already pays. The five-year range tells you whether today's multiple is a rerating or just the mean.","recall":"Apply the research standards.","copy":"Build a valuation table for these companies. Columns: EV/sales, EV/EBITDA, P/E, and price to free cash flow, current and five-year range. Note where a multiple isn't meaningful and why.\n\nApply the research standards."},{"code":"E9","label":"How growth is being financed","aside":"","text":"How capital-intensive is this, and how is growth being financed across these companies — cash flow, equity issuance, debt, leases, or off-balance-sheet structures?","why":"Capital intensity plus funding structure determines who survives a slowdown and who raises equity at the bottom.","recall":"Apply the research standards.","copy":"How capital-intensive is this, and how is growth being financed across these companies — cash flow, equity issuance, debt, leases, or off-balance-sheet structures?\n\nApply the research standards."},{"code":"E10","label":"Balance sheet flexibility","aside":"","text":"For [company], what does the balance sheet look like and how much flexibility does it have if this market slows? Cite the relevant line items and dates.","why":"Every cyclical thesis eventually becomes a balance sheet question. Ask it before the cycle asks it for you.","recall":"Apply the research standards.","copy":"For [company], what does the balance sheet look like and how much flexibility does it have if this market slows? Cite the relevant line items and dates.\n\nApply the research standards."},{"code":"E11","label":"Unit economics","aside":"","text":"Show me the unit economics of a single [facility / contract / unit / customer] in this business. Every input sourced, arithmetic shown.","why":"Consolidated financials hide whether the underlying unit works at all. One facility or one contract, fully sourced, is worth more than any group P&L.","recall":"Apply the research standards.","copy":"Show me the unit economics of a single [facility / contract / unit / customer] in this business. Every input sourced, arithmetic shown.\n\nApply the research standards."},{"code":"E12","label":"How to read these financials","aside":"","text":"What should I know to interpret the financials here correctly? Cyclicality, seasonality, revenue recognition, capitalization policy, anything where the reported numbers don't mean what they appear to mean.","why":"Revenue recognition, capitalisation policy, and seasonality routinely make reported numbers mean something other than what they appear to.","recall":"Apply the research standards.","copy":"What should I know to interpret the financials here correctly? Cyclicality, seasonality, revenue recognition, capitalization policy, anything where the reported numbers don't mean what they appear to mean.\n\nApply the research standards."}]},{"key":"K","label":"KPIs and measurement","intro":"","items":[{"code":"K1","label":"The KPIs practitioners use","aside":"","text":"Build a table of the KPIs used in this field. Columns: metric, what it measures, how it's calculated, what a good value looks like, and why practitioners watch it.","why":"Every industry is judged on two or three numbers that are not revenue and EPS. Find out which before you build a view on the wrong ones.","recall":"Apply the research standards.","copy":"Build a table of the KPIs used in this field. Columns: metric, what it measures, how it's calculated, what a good value looks like, and why practitioners watch it.\n\nApply the research standards."},{"code":"K2","label":"Who actually discloses them","aside":"","text":"Which companies actually disclose each of those metrics, and where does it appear — earnings release, 10-K, investor deck, or only on calls? Add columns to the table.","why":"A metric nobody reports is not a metric you can track. Where it appears tells you how much work each quarter will be.","recall":"Apply the research standards.","copy":"Which companies actually disclose each of those metrics, and where does it appear — earnings release, 10-K, investor deck, or only on calls? Add columns to the table.\n\nApply the research standards."},{"code":"K3","label":"Current values across the leaders","aside":"","text":"For the three most important KPIs, give me the current values across the leading companies in a table, with the source and reporting period for every cell. Leave blanks where it isn't disclosed.","why":"This becomes the benchmark you judge every new datapoint against. The blanks in the table are as informative as the numbers.","recall":"Apply the research standards.","copy":"For the three most important KPIs, give me the current values across the leading companies in a table, with the source and reporting period for every cell. Leave blanks where it isn't disclosed.\n\nApply the research standards."},{"code":"K4","label":"Definitions that do not match","aside":"","text":"Which of these metrics are defined inconsistently between companies? Show me where the definitions differ and why the numbers aren't directly comparable.","why":"The most common analytical error in an unfamiliar sector is comparing two numbers that were never the same measurement.","recall":"Apply the research standards.","copy":"Which of these metrics are defined inconsistently between companies? Show me where the definitions differ and why the numbers aren't directly comparable.\n\nApply the research standards."},{"code":"K5","label":"Leading indicators","aside":"","text":"What leading indicators would tell me this area is inflecting, up or down, before it shows in reported results? Where is each published, and how often?","why":"Reported results are the last place a turn shows up. This is what you would have to watch to be early rather than merely confirmed.","recall":"Apply the research standards.","copy":"What leading indicators would tell me this area is inflecting, up or down, before it shows in reported results? Where is each published, and how often?\n\nApply the research standards."},{"code":"K6","label":"A quarterly dashboard","aside":"","text":"If I were going to track this quarterly, what would be on my dashboard? Five to eight items, each with a source and a release schedule.","why":"Turns the research into something maintainable. Five to eight items with sources and release dates is the difference between covering a theme and having read about it once.","recall":"Apply the research standards.","copy":"If I were going to track this quarterly, what would be on my dashboard? Five to eight items, each with a source and a release schedule.\n\nApply the research standards."}]},{"key":"P","label":"People","intro":"","items":[{"code":"P1","label":"Who runs the leading companies","aside":"","text":"Who runs the leading companies in this space? Table: name, role, company, background, and how long they've been there. Public professional information only.","why":"In a young field execution risk usually is the thesis, and execution comes down to a small number of named people.","recall":"Apply the research standards.","copy":"Who runs the leading companies in this space? Table: name, role, company, background, and how long they've been there. Public professional information only.\n\nApply the research standards."},{"code":"P2","label":"Whose work drives the field","aside":"","text":"Who are the founders or technologists whose work drives this field? For each: name, affiliation, and what specifically they contributed.","why":"Technical fields have a handful of people whose decisions move the frontier. Knowing them tells you where the next capability comes from.","recall":"Apply the research standards.","copy":"Who are the founders or technologists whose work drives this field? For each: name, affiliation, and what specifically they contributed.\n\nApply the research standards."},{"code":"P3","label":"Who publishes substantively","aside":"","text":"Which sell-side analysts or independent researchers publish substantively on this area? Where does their work appear?","why":"A short list of serious analysts is the fastest route to the arguments you have not thought of yet.","recall":"Apply the research standards.","copy":"Which sell-side analysts or independent researchers publish substantively on this area? Where does their work appear?\n\nApply the research standards."},{"code":"P4","label":"Who to follow","aside":"","text":"Whose commentary should I follow on this — people who publish regularly and know the field firsthand? Include where they publish.","why":"Standing coverage. People who publish regularly and know the field firsthand cost less than any data subscription.","recall":"Apply the research standards.","copy":"Whose commentary should I follow on this — people who publish regularly and know the field firsthand? Include where they publish.\n\nApply the research standards."},{"code":"P5","label":"Who to hear from on an expert call","aside":"","text":"At the leading companies, who would be the right person to hear from on an expert call, by role rather than name? What would they know that filings don't disclose?","why":"By role rather than by name — this is how you turn an open questions list into an hour that is actually worth booking.","recall":"Apply the research standards.","copy":"At the leading companies, who would be the right person to hear from on an expert call, by role rather than name? What would they know that filings don't disclose?\n\nApply the research standards."}]},{"key":"V","label":"Visuals","intro":"Capability varies by tool. Tables work everywhere. Generated charts and diagrams need a tool that can run code or render diagrams.","items":[{"code":"V1","label":"Value chain diagram","aside":"","text":"Draw the value chain as a diagram. Each step as a box, arrows showing flow, and the main participants named at each step.","why":"A chain you can draw is a chain you understand. If the diagram comes out vague, so is your grasp of the industry.","recall":"Apply the research standards.","copy":"Draw the value chain as a diagram. Each step as a box, arrows showing flow, and the main participants named at each step.\n\nApply the research standards."},{"code":"V2","label":"Market map","aside":"","text":"Make a market map: participants grouped by what they do, laid out so I can see the shape of the landscape at a glance.","why":"Groups the participants so the shape of the landscape — crowded here, empty there — is visible at a glance.","recall":"Apply the research standards.","copy":"Make a market map: participants grouped by what they do, laid out so I can see the shape of the landscape at a glance.\n\nApply the research standards."},{"code":"V3","label":"Financial comparison chart","aside":"","text":"Chart the financial comparison from E1 as a grouped bar chart. Label every axis with units, and put the source and date in the caption.","why":"Bars make dispersion obvious in a way a table does not, and dispersion is exactly what you are looking for.","recall":"Apply the research standards.","copy":"Chart the financial comparison from E1 as a grouped bar chart. Label every axis with units, and put the source and date in the caption.\n\nApply the research standards."},{"code":"V4","label":"Margin versus growth","aside":"","text":"Plot these companies on margin versus revenue growth. Label each point with the company and the fiscal period.","why":"The single most useful scatter in sector work. It shows at a glance who is buying growth with margin and who is not.","recall":"Apply the research standards.","copy":"Plot these companies on margin versus revenue growth. Label each point with the company and the fiscal period.\n\nApply the research standards."},{"code":"V5","label":"Milestone timeline","aside":"","text":"Build a timeline of the key milestones in this field, with dates and sources.","why":"Puts the pace of change on one line — useful for judging whether the story is accelerating or has quietly stalled.","recall":"Apply the research standards.","copy":"Build a timeline of the key milestones in this field, with dates and sources.\n\nApply the research standards."},{"code":"V6","label":"KPI trend","aside":"","text":"Chart the KPI trend from K3 over the past five years, one line per company. If any series has gaps, show the gaps rather than interpolating.","why":"Levels can flatter; trajectories rarely do. Insist that missing periods appear as gaps rather than being interpolated away.","recall":"Apply the research standards.","copy":"Chart the KPI trend from K3 over the past five years, one line per company. If any series has gaps, show the gaps rather than interpolating.\n\nApply the research standards."},{"code":"V7","label":"Exposure chart","aside":"","text":"Show the revenue-exposure estimates from C1 visually so I can see who is a pure play and who isn't. Mark estimated values distinctly from disclosed ones.","why":"Makes purity of exposure visible, and forces every estimated percentage to be marked as an estimate.","recall":"Apply the research standards.","copy":"Show the revenue-exposure estimates from C1 visually so I can see who is a pure play and who isn't. Mark estimated values distinctly from disclosed ones.\n\nApply the research standards."},{"code":"V8","label":"Money-flow diagram","aside":"","text":"Diagram how the money flows through this industry — who pays whom, for what, at each step.","why":"Who pays whom, for what, at each step. The clearest single artefact for explaining an industry to somebody else.","recall":"Apply the research standards.","copy":"Diagram how the money flows through this industry — who pays whom, for what, at each step.\n\nApply the research standards."}]},{"key":"R","label":"Risk and trajectory","intro":"","items":[{"code":"R1","label":"Both five-year cases","aside":"","text":"What's the case for this mattering much more in five years, and what's the case for it not?","why":"Forces the bear case to be argued properly rather than acknowledged in a sentence and moved past.","recall":"Apply the research standards.","copy":"What's the case for this mattering much more in five years, and what's the case for it not?\n\nApply the research standards."},{"code":"R2","label":"What would have to be true","aside":"","text":"What would have to be true for this to reach scale? What's the binding constraint today?","why":"Reduces a broad thesis to a small number of testable conditions, and names the constraint that binds today.","recall":"Apply the research standards.","copy":"What would have to be true for this to reach scale? What's the binding constraint today?\n\nApply the research standards."},{"code":"R3","label":"The informed skeptic","aside":"","text":"What does a well-informed skeptic say about this?","why":"Somebody credible thinks this is wrong. Their argument is the one you need to be able to answer out loud.","recall":"Apply the research standards.","copy":"What does a well-informed skeptic say about this?\n\nApply the research standards."},{"code":"R4","label":"Genuine disagreements","aside":"","text":"What are the two or three things smart people genuinely disagree about here?","why":"Where informed people genuinely differ is where the return is. Everything else is already consensus.","recall":"Apply the research standards.","copy":"What are the two or three things smart people genuinely disagree about here?\n\nApply the research standards."},{"code":"R5","label":"Regulatory and policy exposure","aside":"","text":"What regulatory or policy exposure exists, and what's currently pending?","why":"In many of these fields the government sets the price, the volume, or the permission to operate at all.","recall":"Apply the research standards.","copy":"What regulatory or policy exposure exists, and what's currently pending?\n\nApply the research standards."},{"code":"R6","label":"What could displace it","aside":"","text":"What could displace this entirely? What's the substitute technology or model?","why":"Substitution kills more theses than competition does, and it rarely arrives from the incumbents you have been studying.","recall":"Apply the research standards.","copy":"What could displace this entirely? What's the substitute technology or model?\n\nApply the research standards."},{"code":"R7","label":"The mechanism of disappointment","aside":"","text":"If this disappoints, what will the specific mechanism of disappointment be — demand, cost, competition, regulation, or execution?","why":"“It might not work” is not a risk. Naming the specific channel gives you something you can actually monitor.","recall":"Apply the research standards.","copy":"If this disappoints, what will the specific mechanism of disappointment be — demand, cost, competition, regulation, or execution?\n\nApply the research standards."},{"code":"R8","label":"Cyclicality and where we are","aside":"","text":"Is this cyclical? If so, where are we in the cycle, what's the evidence, and what happened to these companies in the last downturn?","why":"Buying peak earnings on a trough multiple is the classic error. The last downturn is the evidence that stops you.","recall":"Apply the research standards.","copy":"Is this cyclical? If so, where are we in the cycle, what's the evidence, and what happened to these companies in the last downturn?\n\nApply the research standards."}]},{"key":"S","label":"Sources and gaps","intro":"","items":[{"code":"S1","label":"Where to follow this","aside":"","text":"Where would I go to follow this going forward? Regulators, trade associations, the publications people in this field actually read, the main conference, and which companies disclose the most.","why":"Converts a one-off piece of research into standing coverage you can maintain without starting over.","recall":"Apply the research standards.","copy":"Where would I go to follow this going forward? Regulators, trade associations, the publications people in this field actually read, the main conference, and which companies disclose the most.\n\nApply the research standards."},{"code":"S2","label":"What you would have to pay for","aside":"","text":"What data exists on this that I'd have to pay for? Name the provider and the specific dataset.","why":"Prices the gap. Sometimes the answer is one dataset; sometimes it is that this is not coverable on your budget.","recall":"Apply the research standards.","copy":"What data exists on this that I'd have to pay for? Name the provider and the specific dataset.\n\nApply the research standards."},{"code":"S3","label":"The open questions list","aside":"","text":"Give me the running list of open questions now, with where each one would be answered.","why":"For most teams this is the single most useful output of the session: what exists, where it lives, and what it would cost to get.","recall":"Apply the research standards.","copy":"Give me the running list of open questions now, with where each one would be answered.\n\nApply the research standards."},{"code":"S4","label":"The weakest claim","aside":"","text":"Of everything we've covered, what's the single weakest-supported claim?","why":"Ask this before you write, not after. Whatever comes back is what a reader will attack first.","recall":"Apply the research standards.","copy":"Of everything we've covered, what's the single weakest-supported claim?\n\nApply the research standards."}]},{"key":"U","label":"Utility prompts","intro":"Moves, not topics. Each one works on any answer, at any point, repeatedly — you reach for them mid-loop rather than working down the list. They sit last here because that is how you use them, not because they matter least: these twelve are the part that transfers to every research conversation you have after this one.","items":[{"code":"U1","label":"Simplify","aside":"","text":"Paraphrase that as if I'm fifteen. No jargon.","why":"If you cannot restate it simply, you do not have it yet. Reach for this the moment an answer sounds fluent but leaves you no clearer.","recall":"Apply the research standards.","copy":"Paraphrase that as if I'm fifteen. No jargon.\n\nApply the research standards."},{"code":"U2","label":"Simplify again","aside":"","text":"Still not clear. Explain it a different way — don't add detail, change the approach. Use an analogy if it helps.","why":"Asked to clarify, models usually add words at the same level of difficulty. This forces a different approach instead of more detail.","recall":"Apply the research standards.","copy":"Still not clear. Explain it a different way — don't add detail, change the approach. Use an analogy if it helps.\n\nApply the research standards."},{"code":"U3","label":"Push back","aside":"","text":"What's the strongest argument against what you just told me? Who disagrees, and on what grounds?","why":"The default answer is the consensus one. This is the cheapest way to find out what the other side of the trade actually thinks.","recall":"Apply the research standards.","copy":"What's the strongest argument against what you just told me? Who disagrees, and on what grounds?\n\nApply the research standards."},{"code":"U4","label":"Source check","aside":"","text":"For each figure in that answer: what tier is the source, what's its date, and can you open it? Flag anything you can't verify.","why":"Run this on any answer you are about to rely on. It separates what was read from what was recalled.","recall":"Apply the research standards.","copy":"For each figure in that answer: what tier is the source, what's its date, and can you open it? Flag anything you can't verify.\n\nApply the research standards."},{"code":"U5","label":"Standards check","aside":"around exchange ten","text":"Apply the research standards to your last few answers. What doesn't meet them?","why":"Discipline decays over a long thread. Calling the checkpoint yourself is the habit worth building, because nowhere else will do it for you.","recall":"Apply the research standards.","copy":"Apply the research standards to your last few answers. What doesn't meet them?\n\nApply the research standards."},{"code":"U6","label":"Go deeper","aside":"","text":"Expand on [X]. I want the mechanism, not the summary.","why":"Summaries are where errors hide. Asking for the mechanism is how you find out whether there is anything underneath.","recall":"Apply the research standards.","copy":"Expand on [X]. I want the mechanism, not the summary.\n\nApply the research standards."},{"code":"U7","label":"Gap check","aside":"","text":"What did you leave out of that answer that a professional in this field would consider important?","why":"Omission is the failure mode you cannot see. This asks for what a practitioner would have thought too obvious to mention.","recall":"Apply the research standards.","copy":"What did you leave out of that answer that a professional in this field would consider important?\n\nApply the research standards."},{"code":"U8","label":"Concretize","aside":"","text":"Give me a specific real example of that, with names and numbers.","why":"An abstraction you cannot attach a name and a number to is usually not a fact yet.","recall":"Apply the research standards.","copy":"Give me a specific real example of that, with names and numbers.\n\nApply the research standards."},{"code":"U9","label":"Distinguish","aside":"","text":"What's the actual difference between [X] and [Y]? People seem to use them interchangeably.","why":"Two terms used interchangeably nearly always hide a distinction that matters commercially.","recall":"Apply the research standards.","copy":"What's the actual difference between [X] and [Y]? People seem to use them interchangeably.\n\nApply the research standards."},{"code":"U10","label":"Reframe","aside":"","text":"Describe that the way a [short seller / customer / supplier / regulator] would.","why":"The same facts read differently from the customer's side, or the regulator's. Cheapest way to surface the risk you are not seeing.","recall":"Apply the research standards.","copy":"Describe that the way a [short seller / customer / supplier / regulator] would.\n\nApply the research standards."},{"code":"U11","label":"So what","aside":"","text":"Why does that matter to someone deciding whether to invest here?","why":"Keeps the research pointed at a decision rather than drifting toward completeness.","recall":"Apply the research standards.","copy":"Why does that matter to someone deciding whether to invest here?\n\nApply the research standards."},{"code":"U12","label":"Confidence","aside":"","text":"How confident are you in that answer, and what would make you more confident?","why":"Calibration. It also tells you which additional work would actually change the answer.","recall":"Apply the research standards.","copy":"How confident are you in that answer, and what would make you more confident?\n\nApply the research standards."}]}],"visualRules":"Put sources and dates in the caption. If the chart mixes sourced and estimated figures, mark which is which. Don't smooth or interpolate missing data — show the gap. Don't build a chart if the underlying numbers aren't verified; tell me instead.","lede":"The middle of the research thread, and the part that is a loop rather than a step. You will not use all of these — pick what your subject needs, ask two or three at a time, and follow what turns out to be interesting.","sub":"Each prompt carries the question behind it, so you know why an analyst would ask it at this point. Each one also ends with the same four words — <em>apply the research standards<\/em> — pointing back at the RESEARCH STANDARDS section of the opener. That is the whole reason the opener names them: discipline decays over a long thread, and one line pulls it back without re-pasting anything. Every prompt is numbered so a group can compare notes — <em>we ran A3, B2, C4, E1.<\/em>","notes":[{"lead":"The utility prompts are the transferable skill.","body":"Everything else is subject-specific. U1 through U12 work in every conversation a learner has after this."},{"lead":"Table prompts teach the most.","body":"Look at C1 and E1: they name the columns, require a source per cell, and say what to do when data is missing. That last instruction — <em>leave the cell blank, do not fill it in<\/em> — is the whole discipline in one line. Models will otherwise populate every cell."},{"lead":"Point out E2's &quot;show the arithmetic.&quot;","body":"A derived number without its inputs can't be checked, and ROIC in particular is calculated differently by different sources."},{"lead":"Visuals launder confidence.","body":"A chart of unverified numbers reads as more authoritative than the same numbers in a sentence. Hence the rules block — and it's worth stating out loud."},{"lead":"Don't demo all of these.","body":"Pick eight or ten. The library is a reference, not a curriculum."}]},"synthesize":{"lede":"Two prompts, in this order. Both run inside the research thread, while the context is still there.","steps":[{"n":"Step 1","title":"Propose the structure","note":"Ask this before asking for the note. Structure should follow what the conversation actually produced, not a template decided in advance.","prompt":"We're done researching. Before you write anything, propose a structure for the\nnote.\n\nBase it on what this conversation actually covered and what turned out to\nmatter — not on a standard outline. For each section you propose, tell me in one\nline why it earns its place.\n\nAlso tell me which tables or charts from our conversation should appear in the\nnote, and where.\n\nFlag anything we discussed that you think is too thin to include, and anything\nyou think belongs but we didn't cover.\n\nDon't write the note yet.","after":"Adjust what comes back. Cut sections, reorder, add. Then move on."},{"n":"Step 2","title":"Write the note","note":"","prompt":"Now write the note using the structure we agreed, and give it to me as a Word\ndocument I can download.\n\nRe-read the research standards from the start of this conversation and apply\nthem to every line of the note.\n\nRULES FOR THE NOTE\n\nUse only what's in this conversation. Do not introduce new claims, new figures,\nor new sources at the writing stage. If a section feels thin, leave it thin and\ntell me.\n\nDo not harden anything. If you told me something tentatively, or hedged it, or\nlabelled it an inference, it must carry those qualifications into the note. A\nclaim that was uncertain in the conversation is uncertain in the note.\n\nMark every substantive claim as one of three things: sourced, inferred, or\nunverified. Sourced claims carry their citation and date inline.\n\nKeep my technical level. Same as we've been working at.\n\nVISUALS\n\nRebuild the tables and charts we agreed on directly in the document — don't\nrefer back to earlier messages.\n\nEvery visual carries its sources and dates, either in the caption or in the\ntable itself. If a visual mixes sourced and estimated figures, mark which cells\nare which.\n\nInclude a visual only if it shows something the text can't say as well. Do not\nadd decorative charts.\n\nREQUIRED SECTIONS, wherever they best fit\n\n- Findings. What we actually established, not a recap of topics covered.\n- What this means for an investor. One to three specific ways this research\n  informs an investment decision. Be concrete. If the honest answer is that it\n  doesn't yet, say that.\n\nAPPENDICES\n\n- Sources. Everything cited, with tier, date, and link.\n- Open questions. What we couldn't answer or verify, why, and where a person\n  would go to get it.\n\nAfter the document, tell me separately: what's the weakest part of this, and\nwhat would you want to verify before anyone relied on it?","after":"<strong>If your tool cannot create files:<\/strong> ask for the note in markdown instead, then paste it into Word. Charts will not survive that path — ask for tables, which do."}],"notes":[{"lead":"Tool variance on file output.","body":"Some assistants generate a Word file directly; others can only produce text. Check what each group's tool does before the session, and have the markdown fallback ready. Tables survive a copy-paste into Word. Generated charts generally don't."},{"lead":"Visuals launder confidence.","body":"A chart of unverified numbers is far more persuasive than the same numbers in a sentence — the formatting reads as authority. This is why every visual carries its sources, and why mixed sourced/estimated tables have to mark which cells are which. Worth saying out loud; it's the most under-appreciated risk in AI-assisted research."},{"lead":"Why structure comes second.","body":"Deciding sections upfront turns research into template-filling. Asking after means the note reflects what was actually found — including discovering that an expected section has nothing in it."},{"lead":"&quot;Do not harden anything&quot; is the critical line.","body":"The most common synthesis failure is quiet promotion: something hedged in exchange six appears as flat fact in the note. Nobody notices, because the note reads well."}]},"evaluate":{"lede":"One prompt, and the only stage that does not run in the research thread.","warning":"Open a new conversation. Upload or paste the finished note. This matters — a model that produced the work will not criticise it honestly.","prompt":"Attached is a research note written by someone else. I want a hard review before\nI rely on it.\n\nYou don't have the underlying research, so don't try to verify the facts. Tell\nme instead:\n\n1. Which claims are stated as fact but carry no source?\n2. Which claims sound more confident than the evidence behind them appears to\n   justify?\n3. Where has a number been used without its derivation or its date?\n4. Do the tables and charts show what the surrounding text claims they show?\n5. What's missing that you'd expect in a note on this subject?\n6. Which sources cited would you not rely on, and why?\n\nBe blunt. I'd rather find the problems now.","notes":[{"lead":"Why the fresh-eyes pass needs a new conversation.","body":"A model is committed to what it already said. In-thread self-critique produces polite, minor suggestions. With no context and no attachment, the same model will tell you a claim is unsupported."},{"lead":"Be honest about what step 3 can't do.","body":"It has no access to the sources, so it can tell you a claim is unsupported — not whether it's wrong. Learners will conflate those."}]}}}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('data').textContent);
+  var P = DATA.prompts;
+  var CATS = DATA.categories;
+  var PR = DATA.process;
+  var app = document.getElementById('app');
+
+  var catLabel = {};
+  CATS.forEach(function (c) { catLabel[c.key] = c.label; });
+
+  var stageById = {};
+  PR.stages.forEach(function (s) { stageById[s.id] = s; });
+
+  var state = { q: '', cat: 'all', rq: '', rg: 'all' };
+  var COPY = [];
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  // Bold the [BRACKETS] so the things you must fill in are visible at a glance.
+  function markSlots(s) {
+    return esc(s).replace(/\[[^\]\n]+\]/g, function (m) { return '<b>' + m + '</b>'; });
+  }
+
+  function byId(id) {
+    for (var i = 0; i < P.length; i++) { if (P[i].id === id) return P[i]; }
+    return null;
+  }
+
+  function block(text, label) {
+    return '<div class="block">' +
+      '<div class="block-bar"><span class="eyebrow">' + esc(label) + '</span>' +
+      '<button class="copy" type="button">Copy</button></div>' +
+      '<pre>' + markSlots(text) + '</pre></div>';
+  }
+
+  function miniCopy(text) {
+    COPY.push(text);
+    return '<button class="copy mini" type="button" data-copy="' + (COPY.length - 1) + '">Copy</button>';
+  }
+
+  function flash(btn) {
+    btn.textContent = 'Copied';
+    btn.setAttribute('data-done', '1');
+    setTimeout(function () { btn.textContent = 'Copy'; btn.removeAttribute('data-done'); }, 1600);
+  }
+
+  function put(text, btn) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { flash(btn); },
+        function () { fallback(text, btn); });
+    } else { fallback(text, btn); }
+  }
+
+  function fallback(text, btn) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.cssText = 'position:fixed;top:-1000px;left:-1000px;';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); flash(btn); } catch (e) { /* no clipboard available */ }
+    document.body.removeChild(ta);
+  }
+
+  function wireCopy(root) {
+    root.querySelectorAll('.copy').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var idx = btn.getAttribute('data-copy');
+        if (idx !== null) { put(COPY[+idx], btn); return; }
+        put(btn.closest('.block').querySelector('pre').innerText, btn);
+      });
+    });
+  }
+
+  function notesHTML(notes, hint) {
+    if (!notes || !notes.length) return '';
+    return '<section class="notes"><h2>Facilitator notes</h2>' +
+      '<p class="hint">' + esc(hint) + '</p><dl>' +
+      notes.map(function (n) {
+        return (n.lead ? '<dt>' + n.lead + '</dt>' : '') + '<dd>' + n.body + '</dd>';
+      }).join('') + '</dl></section>';
+  }
+
+  function setNav(which) {
+    document.querySelectorAll('.nav a').forEach(function (a) {
+      a.setAttribute('aria-current', String(a.dataset.nav === which));
+    });
+  }
+
+  /* ================= home ================= */
+
+  function renderHome() {
+    setNav('home');
+    var nResearch = PR.research.groups.reduce(function (n, g) { return n + g.items.length; }, 0);
+
+    app.innerHTML =
+      '<section class="intro"><div class="wrap">' +
+        '<div class="eyebrow">Industry &amp; thematic research</div>' +
+        '<h1>Two ways in.<br>Same standards underneath.</h1>' +
+        '<p class="lede">Using AI to research an industry, theme, or topic: how it works, how the ' +
+        'participants make money, the trends and risks that matter, and which companies give you ' +
+        'exposure. Built for analysts and investors; assumes no AI experience.</p>' +
+
+        '<div class="tracks">' +
+          '<a class="track" href="#/process">' +
+            '<div class="kicker">Guided workflow</div>' +
+            '<h2>The process</h2>' +
+            '<p>Learning an unfamiliar area from scratch. Four stages in one long conversation, ' +
+            'ending in a research note you can defend.</p>' +
+            '<dl>' +
+              '<dt>Use it when</dt><dd>You need the whole picture and do not yet know what to ask.</dd>' +
+              '<dt>Shape</dt><dd>4 stages &middot; ' + nResearch + ' research prompts to pull from</dd>' +
+              '<dt>Output</dt><dd>A sourced note, an open-questions list, and a method you keep</dd>' +
+            '</dl>' +
+            '<div class="go">Start the process &rarr;</div>' +
+          '</a>' +
+          '<a class="track" href="#/prompts">' +
+            '<div class="kicker">Standalone prompts</div>' +
+            '<h2>The prompt library</h2>' +
+            '<p>You already know what you want. One task, one prompt, its sourcing standard built ' +
+            'in — no setup conversation and no prior context.</p>' +
+            '<dl>' +
+              '<dt>Use it when</dt><dd>You know exactly the question and want an answer now.</dd>' +
+              '<dt>Shape</dt><dd>' + P.length + ' prompts &middot; drop-in, and they stack</dd>' +
+              '<dt>Output</dt><dd>A table, a profile, or an argument you can check</dd>' +
+            '</dl>' +
+            '<div class="go">Browse the prompts &rarr;</div>' +
+          '</a>' +
+        '</div>' +
+
+        '<div class="divider">Do not mix them</div>' +
+        '<p class="sub" style="margin-top:1rem">The process teaches a method; the prompts are what ' +
+        'you reach for once you have it. Running a standalone prompt inside a process thread just ' +
+        're-states standards the opener already set.</p>' +
+      '</div></section>' +
+
+      '<div class="wrap pagepad">' +
+        '<section class="panel"><h2>The standard underneath both</h2>' +
+        '<p>Every prompt here carries the same sourcing discipline. It is the part worth copying ' +
+        'into prompts you write yourself.</p>' +
+        block(DATA.sourcing, 'Sourcing block') +
+        '<ul>' +
+          '<li>Cite a source and date for every figure</li>' +
+          '<li>Prefer filings, transcripts, regulatory documents, government data</li>' +
+          '<li>Never treat syndicated market research as fact</li>' +
+          '<li>If you cannot open and read the source, say where it lives instead of stating the number</li>' +
+          '<li>Leave cells blank rather than filling them with guesses</li>' +
+          '<li>An unverifiable figure is a lead, not a finding</li>' +
+        '</ul></section>' +
+      '</div>';
+
+    wireCopy(app);
+  }
+
+  /* ================= prompt library ================= */
+
+  function rowHTML(p) {
+    return '<a class="row" href="#/' + p.id + '">' +
+      '<div class="num">' + p.id + '</div>' +
+      '<div><div class="name">' + esc(p.title) + '</div>' +
+      '<p class="say">' + esc(p.desc) + '.</p></div>' +
+      '<div class="slots">' + p.fields.map(function (f) {
+        return '<span class="slot">[' + esc(f.name) + ']</span>';
+      }).join('') + '</div></a>';
+  }
+
+  function matches(p) {
+    if (state.cat !== 'all' && p.cat !== state.cat) return false;
+    if (!state.q) return true;
+    var hay = (p.id + ' ' + p.title + ' ' + p.desc + ' ' + p.when + ' ' + p.body).toLowerCase();
+    return hay.indexOf(state.q.toLowerCase()) !== -1;
+  }
+
+  function renderList() {
+    var host = document.getElementById('list');
+    if (!host) return;
+    var out = '', shown = 0;
+    CATS.forEach(function (c) {
+      var items = P.filter(function (p) { return p.cat === c.key && matches(p); });
+      if (!items.length) return;
+      shown += items.length;
+      out += '<section class="group"><div class="group-head">' +
+        '<h2>' + esc(c.label) + '</h2><p>' + esc(c.blurb) + '</p></div>' +
+        '<div class="rows">' + items.map(rowHTML).join('') + '</div></section>';
+    });
+    host.innerHTML = shown ? out :
+      '<section class="group"><div class="rows"><p class="empty">Nothing matches &ldquo;' +
+      esc(state.q) + '&rdquo;. Try a company term, a metric, or clear the filter.</p></div></section>';
+  }
+
+  function renderIndex() {
+    setNav('prompts');
+    var demo = ['01', '03', '08'];
+    app.innerHTML =
+      '<section class="intro"><div class="wrap">' +
+        '<div class="eyebrow">Standalone prompts &middot; no setup conversation</div>' +
+        '<h1>Eighteen research tasks,<br>each one drop-in ready.</h1>' +
+        '<p class="lede">Every prompt here carries its own sourcing standard, so it works cold — ' +
+        'in any thread, with no prior context. Fill in the brackets, copy the block, run it.</p>' +
+        '<p class="sub">Learning a subject from scratch instead? Start with ' +
+        '<a href="#/process">the four-stage process</a>.</p>' +
+        '<div class="steps">' +
+          '<div class="step"><b>Pick one</b><p>Search or filter by what you are actually trying to learn.</p></div>' +
+          '<div class="step"><b>Fill every bracket</b><p>An unfilled bracket returns a generic answer that looks specific.</p></div>' +
+          '<div class="step"><b>Read the blanks</b><p>A table with no gaps is a warning sign. Real data has holes.</p></div>' +
+          '<div class="step"><b>Open the citations</b><p>Anything you cannot open is a lead, not a finding.</p></div>' +
+        '</div>' +
+      '</div></section>' +
+
+      '<div class="controls"><div class="wrap">' +
+        '<input class="search" id="q" type="search" placeholder="Search prompts — press / to focus" ' +
+        'value="' + esc(state.q) + '" aria-label="Search prompts">' +
+        '<div class="filters" id="filters"></div>' +
+      '</div></div>' +
+
+      '<div class="wrap pagepad"><div id="list"></div>' +
+
+        '<section class="panel"><h2>The standard underneath all of them</h2>' +
+        '<p>Every prompt ends with the same sourcing block. It is the part worth copying into ' +
+        'prompts you write yourself.</p>' +
+        block(DATA.sourcing, 'Sourcing block') +
+        '<ul>' +
+          '<li>Prefer filings, transcripts, regulatory documents, government data</li>' +
+          '<li>Never treat syndicated market research as fact</li>' +
+          '<li>If you cannot open and read the source, say where it lives instead of stating the number</li>' +
+          '<li>An unverifiable figure is a lead, not a finding</li>' +
+        '</ul></section>' +
+
+        '<section class="panel"><h2>A three-minute demo</h2>' +
+        '<p>They stack. Run these three in one conversation, in order — the second and third ' +
+        'feed off what the first returns.</p><ol>' +
+        demo.map(function (id) {
+          var p = byId(id);
+          return '<li><a href="#/' + id + '">' + id + ' &middot; ' + esc(p.title) + '</a> — ' + esc(p.desc) + '.</li>';
+        }).join('') +
+        '</ol><p style="margin-top:1rem">Pick a subject with real disclosure behind it — data centre cooling, ' +
+        'uranium enrichment, GLP-1 manufacturing — and the blanks in the output become the interesting ' +
+        'part of the conversation.</p></section>' +
+
+      '</div>';
+
+    var filters = document.getElementById('filters');
+    var opts = [{ key: 'all', label: 'All' }].concat(CATS);
+    filters.innerHTML = opts.map(function (c) {
+      return '<button class="filter" type="button" data-cat="' + c.key + '" aria-pressed="' +
+        (state.cat === c.key) + '">' + esc(c.label) + '</button>';
+    }).join('');
+    filters.addEventListener('click', function (e) {
+      var b = e.target.closest('.filter');
+      if (!b) return;
+      state.cat = b.dataset.cat;
+      filters.querySelectorAll('.filter').forEach(function (x) {
+        x.setAttribute('aria-pressed', String(x.dataset.cat === state.cat));
+      });
+      renderList();
+    });
+
+    var q = document.getElementById('q');
+    q.addEventListener('input', function () { state.q = q.value; renderList(); });
+
+    renderList();
+    wireCopy(app);
+  }
+
+  function renderDetail(p) {
+    setNav('prompts');
+    var i = P.indexOf(p);
+    var prev = P[i - 1], next = P[i + 1];
+
+    app.innerHTML = '<div class="wrap pagepad">' +
+      '<a class="back" href="#/prompts">&larr; All prompts</a>' +
+      '<header class="detail-head">' +
+        '<div class="tags"><span class="num">' + p.id + '</span>' +
+        '<span class="chip cat-' + p.cat + '">' + esc(catLabel[p.cat]) + '</span></div>' +
+        '<h1>' + esc(p.title) + '</h1>' +
+        '<p class="say">' + esc(p.desc) + '.</p>' +
+      '</header>' +
+      '<div class="facts">' +
+        '<div class="fact"><h3>When to use it</h3><p>' + esc(p.when) + '</p></div>' +
+        '<div class="fact"><h3>Fill in before you send</h3><ul class="fields">' +
+          p.fields.map(function (f) {
+            return '<li><code>[' + esc(f.name) + ']</code><span>' + esc(f.note) + '</span></li>';
+          }).join('') +
+        '</ul></div>' +
+      '</div>' +
+      block(p.body, 'The prompt') +
+      '<section class="pairs"><h3>Pairs with</h3><ul class="fields" style="margin-top:.6rem">' +
+        p.pairs.map(function (id) {
+          var q = byId(id);
+          return '<li><a href="#/' + id + '">' + id + ' &middot; ' + esc(q.title) + '</a>' +
+            '<span>— ' + esc(q.desc) + '.</span></li>';
+        }).join('') +
+      '</ul></section>' +
+      '<nav class="stepnav">' +
+        (prev ? '<a href="#/' + prev.id + '"><span>Previous</span>' + esc(prev.title) + '</a>' : '<div></div>') +
+        (next ? '<a href="#/' + next.id + '" style="text-align:right"><span>Next</span>' + esc(next.title) + '</a>' : '<div></div>') +
+      '</nav></div>';
+
+    wireCopy(app);
+  }
+
+  /* ================= the process ================= */
+
+  function diagram() {
+    var boxes = [
+      { x: 12,  id: 'setup' },
+      { x: 252, id: 'research' },
+      { x: 492, id: 'synthesize' },
+      { x: 748, id: 'evaluate' }
+    ];
+    var W = 200, H = 104, Y = 86;
+
+    var svg = '<svg viewBox="0 0 960 232" role="img" aria-labelledby="dgt dgd">' +
+      '<title id="dgt">The four-stage research process</title>' +
+      '<desc id="dgd">Set up the research, run the research as a repeating loop, synthesize into a ' +
+      'note, then evaluate it in a new conversation.</desc>' +
+      '<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" ' +
+      'orient="auto-start-reverse"><path class="dg-head" d="M1 1L9 5L1 9"/></marker></defs>';
+
+    // stage 2 loops back on itself — that is the whole point of stage 2
+    svg += '<path class="dg-loop" marker-end="url(#ar)" d="M ' + (boxes[1].x + W - 24) + ' ' + Y +
+      ' C ' + (boxes[1].x + W - 24) + ' 40, ' + (boxes[1].x + 24) + ' 40, ' + (boxes[1].x + 24) + ' ' + Y + '"/>' +
+      '<text class="dg-tag on-accent" x="' + (boxes[1].x + W / 2) + '" y="30" text-anchor="middle">' +
+      'ASK &#183; PUSH BACK &#183; VERIFY &#183; REPEAT</text>';
+
+    // stage 4 sits on the far side of a conversation boundary
+    var bx = (boxes[2].x + W + boxes[3].x) / 2;
+    svg += '<line class="dg-break" x1="' + bx + '" y1="58" x2="' + bx + '" y2="216"/>' +
+      '<text class="dg-tag on-muted" x="' + bx + '" y="48" text-anchor="middle">NEW CONVERSATION</text>';
+
+    boxes.forEach(function (b, i) {
+      var s = PR.stages[i];
+      if (i) {
+        svg += '<line class="dg-arrow" x1="' + (boxes[i - 1].x + W + 8) + '" y1="' + (Y + H / 2) +
+          '" x2="' + (b.x - 10) + '" y2="' + (Y + H / 2) + '" marker-end="url(#ar)"/>';
+      }
+      svg += '<a href="#/process/' + s.id + '">' +
+        '<rect class="dg-box" x="' + b.x + '" y="' + Y + '" width="' + W + '" height="' + H + '" rx="3"/>' +
+        '<rect class="dg-rail" x="' + b.x + '" y="' + Y + '" width="3" height="' + H + '"/>' +
+        '<text class="dg-n" x="' + (b.x + 18) + '" y="' + (Y + 26) + '">' + s.n + '</text>' +
+        '<text class="dg-t" x="' + (b.x + 18) + '" y="' + (Y + 54) + '">' + esc(s.title) + '</text>' +
+        '<text class="dg-s" x="' + (b.x + 18) + '" y="' + (Y + 78) + '">' + esc(s.sub) + '</text>' +
+        '</a>';
+    });
+
+    return '<div class="diagram">' + svg + '</svg></div>';
+  }
+
+  function renderProcessHub() {
+    setNav('process');
+    app.innerHTML =
+      '<section class="intro"><div class="wrap">' +
+        '<div class="eyebrow">Guided workflow &middot; one long conversation</div>' +
+        '<h1>Four stages, from<br>nothing to a defensible note.</h1>' +
+        '<p class="lede">' + esc(PR.hub.lede) + '</p>' +
+        '<p class="sub">' + esc(PR.hub.note) + ' <a href="#/prompts">Go to the prompt library</a>.</p>' +
+        diagram() +
+      '</div></section>' +
+
+      '<div class="wrap pagepad">' +
+        '<div class="stage-grid">' +
+          PR.stages.map(function (s) {
+            return '<a class="stage-card" href="#/process/' + s.id + '">' +
+              '<div class="n">' + s.n + '</div><h3>' + esc(s.title) + '</h3>' +
+              '<p>' + esc(s.blurb) + '</p></a>';
+          }).join('') +
+        '</div>' +
+
+        '<section class="panel"><h2>Three things that make it work</h2>' +
+        '<dl style="margin:.8rem 0 0">' +
+          PR.principles.map(function (p) {
+            return '<dt style="font-weight:600;font-size:.95rem;margin-top:.9rem">' + esc(p.lead) + '</dt>' +
+              '<dd style="margin:.15rem 0 0;font-size:.92rem;color:var(--ink-2)">' + esc(p.body) + '</dd>';
+          }).join('') +
+        '</dl></section>' +
+      '</div>';
+  }
+
+  function stageHead(id) {
+    var s = stageById[id];
+    var i = PR.stages.indexOf(s);
+    return { s: s, i: i, html:
+      '<a class="back" href="#/process">&larr; The process</a>' +
+      '<header class="detail-head">' +
+        '<div class="tags"><span class="num">STAGE ' + s.n + '</span></div>' +
+        '<h1>' + esc(s.title) + '</h1>' +
+      '</header>' };
+  }
+
+  function stageFoot(i) {
+    var prev = PR.stages[i - 1], next = PR.stages[i + 1];
+    return '<nav class="stepnav">' +
+      (prev ? '<a href="#/process/' + prev.id + '"><span>Previous stage</span>' + esc(prev.title) + '</a>' : '<div></div>') +
+      (next ? '<a href="#/process/' + next.id + '" style="text-align:right"><span>Next stage</span>' + esc(next.title) + '</a>' : '<div></div>') +
+      '</nav>';
+  }
+
+  function renderSetup() {
+    setNav('process');
+    var h = stageHead('setup');
+    app.innerHTML = '<div class="wrap pagepad">' + h.html +
+      '<p class="lede">' + esc(PR.setup.lede) + '</p>' +
+      block(PR.setup.prompt, 'Paste this as the first message') +
+      notesHTML(PR.setup.notes, 'What to point out if you are teaching this live.') +
+      stageFoot(h.i) + '</div>';
+    wireCopy(app);
+  }
+
+  function renderResearch() {
+    setNav('process');
+    var h = stageHead('research');
+    app.innerHTML = '<div class="wrap">' + h.html +
+      '<p class="lede">' + PR.research.lede + '</p>' +
+      '<p class="sub">' + PR.research.sub + '</p></div>' +
+
+      '<div class="controls"><div class="wrap">' +
+        '<input class="search" id="rq" type="search" placeholder="Search the research prompts — press / to focus" ' +
+        'value="' + esc(state.rq) + '" aria-label="Search research prompts">' +
+        '<div class="filters" id="rfilters"></div>' +
+      '</div></div>' +
+
+      '<div class="wrap pagepad"><div id="rlist"></div>' +
+        (PR.research.visualRules ?
+          '<section class="panel"><h2>Rules for every visual</h2>' +
+          '<p>A chart of unverified numbers reads as more authoritative than the same numbers in a ' +
+          'sentence. Append this to any prompt in the V group.</p>' +
+          block(PR.research.visualRules, 'Visual rules') + '</section>' : '') +
+        notesHTML(PR.research.notes, 'What to point out if you are teaching this live.') +
+        stageFoot(h.i) +
+      '</div>';
+
+    var rf = document.getElementById('rfilters');
+    var opts = [{ key: 'all', label: 'All' }].concat(PR.research.groups.map(function (g) {
+      return { key: g.key, label: g.key };
+    }));
+    rf.innerHTML = opts.map(function (o) {
+      return '<button class="filter" type="button" data-g="' + o.key + '" aria-pressed="' +
+        (state.rg === o.key) + '" title="' + esc(o.label) + '">' + esc(o.label) + '</button>';
+    }).join('');
+    rf.addEventListener('click', function (e) {
+      var b = e.target.closest('.filter');
+      if (!b) return;
+      state.rg = b.dataset.g;
+      rf.querySelectorAll('.filter').forEach(function (x) {
+        x.setAttribute('aria-pressed', String(x.dataset.g === state.rg));
+      });
+      renderRList();
+    });
+
+    var rq = document.getElementById('rq');
+    rq.addEventListener('input', function () { state.rq = rq.value; renderRList(); });
+
+    renderRList();
+  }
+
+  function renderRList() {
+    var host = document.getElementById('rlist');
+    if (!host) return;
+    COPY = [];
+    var q = state.rq.toLowerCase(), out = '', shown = 0;
+
+    PR.research.groups.forEach(function (g) {
+      if (state.rg !== 'all' && g.key !== state.rg) return;
+      var items = g.items.filter(function (it) {
+        if (!q) return true;
+        return (it.code + ' ' + it.label + ' ' + it.why + ' ' + it.text).toLowerCase().indexOf(q) !== -1;
+      });
+      if (!items.length) return;
+      shown += items.length;
+      out += '<section class="pgroup"><div class="group-head">' +
+        '<span class="key">' + g.key + '</span><h2>' + esc(g.label) + '</h2>' +
+        (g.intro ? '<p>' + g.intro + '</p>' : '') + '</div><div class="rows">' +
+        items.map(function (it) {
+          return '<div class="prow"><div class="code">' + esc(it.code) + '</div><div>' +
+            (it.label ? '<div class="lbl">' + esc(it.label) +
+              (it.aside ? ' <span class="aside">' + it.aside + '</span>' : '') + '</div>' : '') +
+            '<p class="why">' + esc(it.why) + '</p>' +
+            '<div class="ptext">' + esc(it.text) +
+            '<span class="recall">' + esc(it.recall) + '</span></div></div>' +
+            miniCopy(it.copy) + '</div>';
+        }).join('') + '</div></section>';
+    });
+
+    host.innerHTML = shown ? out :
+      '<section class="pgroup"><div class="rows"><p class="empty">Nothing matches &ldquo;' +
+      esc(state.rq) + '&rdquo;.</p></div></section>';
+    wireCopy(host);
+  }
+
+  function renderSynthesize() {
+    setNav('process');
+    var h = stageHead('synthesize');
+    app.innerHTML = '<div class="wrap pagepad">' + h.html +
+      '<p class="lede">' + esc(PR.synthesize.lede) + '</p>' +
+      PR.synthesize.steps.map(function (st) {
+        return '<section class="group"><div class="group-head">' +
+          '<span class="key">' + esc(st.n) + '</span><h2>' + esc(st.title) + '</h2></div>' +
+          (st.note ? '<p class="sub" style="margin-top:0">' + esc(st.note) + '</p>' : '') +
+          block(st.prompt, st.title) +
+          (st.after ? '<p class="sub">' + st.after + '</p>' : '') + '</section>';
+      }).join('') +
+      notesHTML(PR.synthesize.notes, 'What to point out if you are teaching this live.') +
+      stageFoot(h.i) + '</div>';
+    wireCopy(app);
+  }
+
+  function renderEvaluate() {
+    setNav('process');
+    var h = stageHead('evaluate');
+    app.innerHTML = '<div class="wrap pagepad">' + h.html +
+      '<p class="lede">' + esc(PR.evaluate.lede) + '</p>' +
+      '<div class="warn">' + esc(PR.evaluate.warning) + '</div>' +
+      block(PR.evaluate.prompt, 'Paste into a new conversation, with the note attached') +
+      notesHTML(PR.evaluate.notes, 'What to point out if you are teaching this live.') +
+      stageFoot(h.i) + '</div>';
+    wireCopy(app);
+  }
+
+  /* ================= routing ================= */
+
+  var STAGE_VIEW = {
+    setup: renderSetup, research: renderResearch,
+    synthesize: renderSynthesize, evaluate: renderEvaluate
+  };
+
+  function route() {
+    var hash = location.hash || '#/';
+    var m;
+
+    if ((m = /^#\/process\/([a-z]+)$/.exec(hash)) && STAGE_VIEW[m[1]]) {
+      document.title = stageById[m[1]].title + ' — The process';
+      STAGE_VIEW[m[1]]();
+    } else if (/^#\/process\/?$/.test(hash)) {
+      document.title = 'The four-stage process — Industry Research Prompts';
+      renderProcessHub();
+    } else if ((m = /^#\/(\d\d)$/.exec(hash)) && byId(m[1])) {
+      var p = byId(m[1]);
+      document.title = p.id + ' · ' + p.title + ' — Industry Research Prompts';
+      renderDetail(p);
+    } else if (/^#\/prompts\/?$/.test(hash)) {
+      document.title = 'The prompt library — Industry Research Prompts';
+      renderIndex();
+    } else {
+      document.title = 'Industry Research Prompts';
+      renderHome();
+    }
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener('hashchange', route);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) {
+      var f = document.getElementById('q') || document.getElementById('rq');
+      if (f) { e.preventDefault(); f.focus(); f.select(); }
+    }
+    if (e.key === 'Escape') {
+      var h = location.hash;
+      if (/^#\/process\/[a-z]+$/.test(h)) location.hash = '#/process';
+      else if (/^#\/\d\d$/.test(h)) location.hash = '#/prompts';
+      else if (h && h !== '#/') location.hash = '#/';
+    }
+  });
+
+  route();
+})();
+</script>

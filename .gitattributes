@@ -1,0 +1,6 @@
+# Prompts are copied verbatim into chat windows. Normalise to LF everywhere so
+# the text is byte-identical regardless of which OS checked it out.
+* text=auto eol=lf
+
+*.docx binary
+*.svg   text eol=lf
