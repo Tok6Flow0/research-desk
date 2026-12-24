@@ -12,7 +12,14 @@ Add a column for the five-year range of the primary multiple for each company.
 
 Requirements:
 - State the price date and use the same date for all companies.
-- Note where a multiple is not meaningful, and why.
+- Use the latest trailing period that was public on the price date. Include
+  the period end and the date results were released. If a quarter ended
+  before the price date but was reported later, use the prior public period.
+- Keep numerator and denominator in the same currency and scale. Identify
+  any difference in peer reporting periods or adjusted earnings definitions.
+- Note where a multiple is not meaningful, and why. Exclude nonpositive
+  earnings from the P/E median. Show the number of peers used and leave
+  the median blank if none qualify.
 - Show the enterprise value bridge for at least one company so I can check your
   method.
 
