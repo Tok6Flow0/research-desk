@@ -1,0 +1,12 @@
+{
+  "schema": "flusso.strategy/v1",
+  "name": "Point-in-time peer valuation",
+  "summary": "Compare trailing multiples using financial results available on one price date and disclose which peers enter the median.",
+  "kind": "prompt",
+  "markets": [
+    "equities"
+  ],
+  "strategyType": "factor_premia",
+  "decision": "hybrid",
+  "prompt": "prompts/15-peer-valuation-table.md"
+}
